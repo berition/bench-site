@@ -25,6 +25,125 @@ const CONTACT_EMAIL = "dev@berition.com";
     }, 100);
   }
 
+  const pricingCard = document.querySelector("#pricing .table-card");
+  if (pricingCard) {
+    const pricingTable = pricingCard.querySelector("table");
+    const pricingBody = pricingTable.tBodies[0];
+    const divider = pricingBody.querySelector(".planned-divider");
+    const payg = [...pricingBody.rows].find(row => row.cells[0].textContent.trim() === "PAYG");
+    const yearlyPlans = {
+      Starter: { time: "192 hours", price: "$640" },
+      Team: { time: "768 hours", price: "$1,280" },
+      Lab: { time: "3,072 hours", price: "$2,560" },
+      Scale: { time: "6,144 hours", price: "$5,120" },
+      Fleet: { time: "12,288 hours", price: "$10,240" }
+    };
+    const plans = [...pricingBody.rows]
+      .filter(row => yearlyPlans[row.cells[0].textContent.trim()])
+      .map(row => ({
+        row,
+        yearly: yearlyPlans[row.cells[0].textContent.trim()],
+        time: row.cells[1].textContent,
+        price: row.cells[2].querySelector("strong").textContent,
+        period: row.cells[2].querySelector("span").textContent,
+        planned: row.classList.contains("planned-plan")
+      }));
+
+    const originalNodes = [...pricingBody.childNodes];
+    pricingTable.id = "pricing-table";
+    const header = document.createElement("div");
+    header.className = "billing-header";
+    const label = document.createElement("span");
+    label.id = "billing-label";
+    label.className = "billing-label";
+    label.textContent = "Billing period";
+
+    const group = document.createElement("div");
+    group.className = "billing-toggle";
+    group.setAttribute("role", "radiogroup");
+    group.setAttribute("aria-labelledby", label.id);
+    group.setAttribute("aria-controls", pricingTable.id);
+
+    const note = document.createElement("p");
+    note.className = "yearly-note";
+    note.textContent = "Yearly plans are planned. Two months free versus monthly.";
+    note.hidden = true;
+
+    const status = document.createElement("span");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+
+    const options = [
+      { value: "monthly", text: "Monthly" },
+      { value: "yearly", text: "Yearly" }
+    ];
+    let current = 0;
+    const buttons = options.map((option, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = option.text;
+      button.setAttribute("role", "radio");
+      button.setAttribute("aria-checked", String(index === 0));
+      button.tabIndex = index === 0 ? 0 : -1;
+      button.addEventListener("click", () => select(index));
+      button.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        let next;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          next = (index + 1) % buttons.length;
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          next = (index - 1 + buttons.length) % buttons.length;
+        } else if (event.key === " " || event.key === "Enter") {
+          next = index;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        select(next);
+        buttons[next].focus();
+      });
+      group.append(button);
+      return button;
+    });
+
+    function select(index) {
+      if (index === current) return;
+      current = index;
+      const yearly = options[index].value === "yearly";
+      buttons.forEach((button, i) => {
+        button.setAttribute("aria-checked", String(i === index));
+        button.tabIndex = i === index ? 0 : -1;
+      });
+      plans.forEach(plan => {
+        plan.row.cells[1].textContent = yearly ? plan.yearly.time : plan.time;
+        plan.row.cells[2].querySelector("strong").textContent = yearly ? plan.yearly.price : plan.price;
+        plan.row.cells[2].querySelector("span").textContent = yearly ? " / year" : plan.period;
+        plan.row.classList.toggle("planned-plan", yearly || plan.planned);
+        if (!plan.row.getAttribute("class")) plan.row.removeAttribute("class");
+      });
+      payg.hidden = yearly;
+      if (yearly) {
+        pricingBody.prepend(divider);
+      } else {
+        pricingBody.replaceChildren(...originalNodes);
+      }
+      pricingCard.classList.toggle("is-yearly", yearly);
+      pricingTable.querySelector("caption").textContent = yearly
+        ? "Yearly pricing plans in US dollars"
+        : "Pricing plans in US dollars";
+      note.hidden = !yearly;
+      status.textContent = yearly
+        ? "Showing planned yearly plans."
+        : "Showing monthly plans.";
+    }
+
+    header.append(label, group);
+    pricingCard.prepend(header);
+    pricingCard.append(note, status);
+    pricingCard.classList.add("has-billing-toggle");
+  }
+
   if (!document.getElementById("board")) return;
 
   const board = document.getElementById("board");
