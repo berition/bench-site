@@ -260,19 +260,20 @@
           </div>
           <div class="pricing-layout linked-pair">
             <div class="card table-card">
-              <table>
+              <table id="pricing-table">
                 <caption class="sr-only">Pricing plans in US dollars</caption>
+                <colgroup><col class="pricing-col-plan"><col class="pricing-col-time"><col class="pricing-col-price"></colgroup>
                 <thead><tr><th scope="col">Plan</th><th scope="col">Included time</th><th scope="col">Price</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">PAYG</th><td>Use as needed</td><td><strong>$8</strong><span> / hour</span></td></tr>
+                  <tr><th scope="row">Drop-in</th><td>Use as needed</td><td><strong>$8</strong><span> / hour</span></td></tr>
                   <tr><th scope="row">Starter</th><td>16 hours</td><td><strong>$64</strong><span> / month</span></td></tr>
                   <tr><th scope="row">Team</th><td>64 hours</td><td><strong>$128</strong><span> / month</span></td></tr>
                   <tr><th scope="row">Lab</th><td>256 hours</td><td><strong>$256</strong><span> / month</span></td></tr>
-                  <tr class="planned-divider"><td colspan="3"><span>Planned</span></td></tr>
-                  <tr class="planned-plan"><th scope="row">Scale</th><td>512 hours</td><td><strong>$512</strong><span> / month</span></td></tr>
-                  <tr class="planned-plan"><th scope="row">Fleet</th><td>1024 hours</td><td><strong>$1024</strong><span> / month</span></td></tr>
+                  <tr><th scope="row">Scale</th><td>512 hours</td><td><strong>$512</strong><span> / month</span></td></tr>
+                  <tr><th scope="row">Fleet</th><td>1024 hours</td><td><strong>$1024</strong><span> / month</span></td></tr>
                 </tbody>
               </table>
+              <p class="pricing-note" id="pricing-note">Not every plan will be available at launch.<span id="pricing-note-yearly" aria-hidden="true"> Yearly saves two months versus monthly.</span></p>
             </div>
             <article class="card founding">
               <p class="kicker">FOUNDING PILOT</p>

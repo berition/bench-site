@@ -249,7 +249,7 @@ h2 { font-size: clamp(32px, 3vw, 46px); line-height: 1.1; letter-spacing: -.04em
 .step p { margin-top: 12px; font-size: 16px; }
 
 .pricing-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 44px; }
-.table-card { padding: 12px 30px; display: flex; align-items: center; }
+.table-card { padding: 12px 30px; display: flex; flex-direction: column; align-items: stretch; justify-content: center; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: 25px 12px; border-bottom: 1px solid rgba(190,177,128,.2); text-align: left; vertical-align: middle; }
 thead th { padding-top: 18px; padding-bottom: 16px; font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--label); }
@@ -577,29 +577,6 @@ td span { font-size: 14px; }
   .chip-charge-note { font-size: 11px; letter-spacing: -.035em; }
 }
 
-/* Planned pricing tiers */
-#pricing .planned-plan { opacity: .6; }
-#pricing .planned-plan > th,
-#pricing .planned-plan > td,
-#pricing .planned-plan td strong { color: #d0d5c5; }
-#pricing .planned-divider td {
-  padding: 22px 0 0;
-  border-top: 1px solid var(--border); border-bottom: 0;
-  text-align: left;
-}
-#pricing .planned-divider td span {
-  font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
-  color: var(--muted);
-}
-#pricing .planned-divider + tr > th,
-#pricing .planned-divider + tr > td { padding-top: 12px; }
-@media (max-width: 767px) {
-  #pricing .planned-divider td { padding-top: 16px; font-size: 11px; }
-  #pricing .planned-divider td span { font-size: 11px; }
-  #pricing .planned-divider + tr > th,
-  #pricing .planned-divider + tr > td { padding-top: 8px; }
-}
-
 /* Notify-me form */
 .card.notify-card {
   margin: 24px auto 0; max-width: 680px; padding: 24px 30px;
@@ -661,14 +638,26 @@ td span { font-size: 14px; }
 .billing-toggle > button:focus-visible {
   outline: 2px solid var(--cyan); outline-offset: -2px;
 }
-#pricing .table-card tr[hidden] { display: none; }
-#pricing .table-card.is-yearly .planned-divider td { border-top: 0; }
-#pricing .card .yearly-note {
+#pricing-table {
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+#pricing-table .pricing-col-plan { width: 27%; }
+#pricing-table .pricing-col-time { width: 34%; }
+#pricing-table .pricing-col-price { width: 39%; }
+#pricing-table th, #pricing-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#pricing .card .pricing-note {
+  flex: none;
   margin: 0; padding: 12px 0 10px;
   border-top: 1px solid rgba(190,177,128,.2);
   color: var(--muted); font-size: 13px; line-height: 1.5;
 }
-#pricing .card .yearly-note[hidden] { display: none; }
+#pricing-note-yearly { visibility: hidden; }
+#pricing .table-card.is-yearly #pricing-note-yearly { visibility: visible; }
 @media (max-width: 767px) {
   .billing-header { padding: 12px 0 8px; }
   .billing-label { font-size: 10px; letter-spacing: .04em; }

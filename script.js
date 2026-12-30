@@ -29,8 +29,6 @@ const CONTACT_EMAIL = "dev@berition.com";
   if (pricingCard) {
     const pricingTable = pricingCard.querySelector("table");
     const pricingBody = pricingTable.tBodies[0];
-    const divider = pricingBody.querySelector(".planned-divider");
-    const payg = [...pricingBody.rows].find(row => row.cells[0].textContent.trim() === "PAYG");
     const yearlyPlans = {
       Starter: { time: "192 hours", price: "$640" },
       Team: { time: "768 hours", price: "$1,280" },
@@ -45,12 +43,9 @@ const CONTACT_EMAIL = "dev@berition.com";
         yearly: yearlyPlans[row.cells[0].textContent.trim()],
         time: row.cells[1].textContent,
         price: row.cells[2].querySelector("strong").textContent,
-        period: row.cells[2].querySelector("span").textContent,
-        planned: row.classList.contains("planned-plan")
+        period: row.cells[2].querySelector("span").textContent
       }));
 
-    const originalNodes = [...pricingBody.childNodes];
-    pricingTable.id = "pricing-table";
     const header = document.createElement("div");
     header.className = "billing-header";
     const label = document.createElement("span");
@@ -64,10 +59,7 @@ const CONTACT_EMAIL = "dev@berition.com";
     group.setAttribute("aria-labelledby", label.id);
     group.setAttribute("aria-controls", pricingTable.id);
 
-    const note = document.createElement("p");
-    note.className = "yearly-note";
-    note.textContent = "Yearly plans are planned. Two months free versus monthly.";
-    note.hidden = true;
+    const note = document.getElementById("pricing-note-yearly");
 
     const status = document.createElement("span");
     status.className = "sr-only";
@@ -119,28 +111,20 @@ const CONTACT_EMAIL = "dev@berition.com";
         plan.row.cells[1].textContent = yearly ? plan.yearly.time : plan.time;
         plan.row.cells[2].querySelector("strong").textContent = yearly ? plan.yearly.price : plan.price;
         plan.row.cells[2].querySelector("span").textContent = yearly ? " / year" : plan.period;
-        plan.row.classList.toggle("planned-plan", yearly || plan.planned);
-        if (!plan.row.getAttribute("class")) plan.row.removeAttribute("class");
       });
-      payg.hidden = yearly;
-      if (yearly) {
-        pricingBody.prepend(divider);
-      } else {
-        pricingBody.replaceChildren(...originalNodes);
-      }
       pricingCard.classList.toggle("is-yearly", yearly);
       pricingTable.querySelector("caption").textContent = yearly
         ? "Yearly pricing plans in US dollars"
         : "Pricing plans in US dollars";
-      note.hidden = !yearly;
+      note.setAttribute("aria-hidden", String(!yearly));
       status.textContent = yearly
-        ? "Showing planned yearly plans."
+        ? "Showing yearly plans."
         : "Showing monthly plans.";
     }
 
     header.append(label, group);
     pricingCard.prepend(header);
-    pricingCard.append(note, status);
+    pricingCard.append(status);
     pricingCard.classList.add("has-billing-toggle");
   }
 
