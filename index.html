@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10170e">
+  <meta name="description" content="Book real PCs to run your tests. Berition Bench design mockup.">
+  <title>Berition Bench — Test on real PCs, not VMs.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="6" y="6" width="16" height="16" rx="3"/><rect x="11" y="11" width="6" height="6" rx="1"/><path d="M10 2v4m8-4v4m-8 16v4m8-4v4M2 10h4m-4 8h4m16-8h4m-4 8h4"/></svg>
+        Berition Bench
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#machines">Machines</a>
+      </nav>
+      <a class="button button-primary header-cta" href="#join">Join the founding pilot</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="board" id="board">
+        <svg class="board-svg" id="board-svg" viewBox="0 0 1920 1020" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lit-gradient" gradientUnits="userSpaceOnUse" x1="350" y1="1000" x2="1550" y2="320">
+              <stop offset="0" stop-color="#8a5cf6"/>
+              <stop offset="1" stop-color="#3fd0e0"/>
+            </linearGradient>
+          </defs>
+          <g class="trace" data-chips="pilot how-it-works" data-a="pilot,l,0.1292" data-b="how-it-works,r,0.4068" data-mode="hh" data-bias="0.62">
+            <path class="wire" d="M765,490 L712.3,490 L612.3,390 L580,390"/>
+            <circle class="pad" cx="753" cy="490" r="4"/>
+            <circle class="pad" cx="592" cy="390" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot how-it-works" data-a="pilot,l,0.191" data-b="how-it-works,r,0.5932" data-mode="hh" data-bias="0.62">
+            <path class="wire" d="M765,512 L712.3,512 L612.3,412 L580,412"/>
+            <circle class="pad" cx="753" cy="512" r="4"/>
+            <circle class="pad" cx="592" cy="412" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot machines" data-a="pilot,r,0.1292" data-b="machines,l,0.4068" data-mode="hh" data-bias="0.62">
+            <path class="wire" d="M1155,490 L1207.7,490 L1307.7,390 L1340,390"/>
+            <circle class="pad" cx="1167" cy="490" r="4"/>
+            <circle class="pad" cx="1328" cy="390" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot machines" data-a="pilot,r,0.191" data-b="machines,l,0.5932" data-mode="hh" data-bias="0.62">
+            <path class="wire" d="M1155,512 L1207.7,512 L1307.7,412 L1340,412"/>
+            <circle class="pad" cx="1167" cy="512" r="4"/>
+            <circle class="pad" cx="1328" cy="412" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot pricing" data-a="pilot,l,0.4382" data-b="pricing,r,0.3136" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M765,600 L342,600"/>
+            <circle class="pad" cx="753" cy="600" r="4"/>
+            <circle class="pad" cx="354" cy="600" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot pricing" data-a="pilot,l,0.5" data-b="pricing,r,0.5" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M765,622 L342,622"/>
+            <circle class="pad" cx="753" cy="622" r="4"/>
+            <circle class="pad" cx="354" cy="622" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot pricing" data-a="pilot,l,0.5618" data-b="pricing,r,0.6864" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M765,644 L342,644"/>
+            <circle class="pad" cx="753" cy="644" r="4"/>
+            <circle class="pad" cx="354" cy="644" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot" data-a="pilot,r,0.4691" data-b="check,l,0.3686" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M1155,611 L1340,611"/>
+            <circle class="pad" cx="1167" cy="611" r="4"/>
+            <circle class="pad" cx="1328" cy="611" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot" data-a="pilot,r,0.5309" data-b="check,l,0.4489" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M1155,633 L1340,633"/>
+            <circle class="pad" cx="1167" cy="633" r="4"/>
+            <circle class="pad" cx="1328" cy="633" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot pools" data-a="pilot,b,0.1769" data-b="pools,t,0.5" data-mode="zb" data-bias="0.28">
+            <path class="wire" d="M833.99,800 L833.99,806.48 L821.99,818.48 L477,818.48 L465,830.48 L465,866"/>
+            <circle class="pad" cx="833.99" cy="803.24" r="4"/>
+            <circle class="pad" cx="465" cy="854" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot pools" data-a="pilot,b,0.2385" data-b="pools,t,0.6043" data-mode="zb" data-bias="0.6">
+            <path class="wire" d="M858.01,800 L858.01,827.6 L846.01,839.6 L500.99,839.6 L488.99,851.6 L488.99,866"/>
+            <circle class="pad" cx="858.01" cy="812" r="4"/>
+            <circle class="pad" cx="488.99" cy="858.8" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot docs" data-a="pilot,b,0.8231" data-b="docs,t,0.5" data-mode="zb" data-bias="0.28">
+            <path class="wire" d="M1086.01,800 L1086.01,806.48 L1098.01,818.48 L1443,818.48 L1455,830.48 L1455,866"/>
+            <circle class="pad" cx="1086.01" cy="803.24" r="4"/>
+            <circle class="pad" cx="1455" cy="854" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot docs" data-a="pilot,b,0.7615" data-b="docs,t,0.3957" data-mode="zb" data-bias="0.6">
+            <path class="wire" d="M1061.98,800 L1061.98,827.6 L1073.98,839.6 L1419.01,839.6 L1431.01,851.6 L1431.01,866"/>
+            <circle class="pad" cx="1061.98" cy="812" r="4"/>
+            <circle class="pad" cx="1431.01" cy="858.8" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot faq" data-a="pilot,b,0.4692" data-b="faq,t,0.4478" data-mode="vv" data-bias="0.5">
+            <path class="wire" d="M947.99,800 L947.99,866"/>
+            <circle class="pad" cx="947.99" cy="812" r="4"/>
+            <circle class="pad" cx="947.99" cy="854" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot faq" data-a="pilot,b,0.5308" data-b="faq,t,0.5522" data-mode="vv" data-bias="0.5">
+            <path class="wire" d="M972.01,800 L972.01,866"/>
+            <circle class="pad" cx="972.01" cy="812" r="4"/>
+            <circle class="pad" cx="972.01" cy="854" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot" data-a="pilot,t,0.4077" data-b="@,0.48125,0.33725" data-mode="vv" data-bias="0.5">
+            <path class="wire" d="M924,444 L924,344"/>
+            <circle class="pad" cx="924" cy="432" r="4"/>
+            <circle class="pad" cx="924" cy="344" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot" data-a="pilot,t,0.5" data-b="@,0.50000,0.31961" data-mode="vv" data-bias="0.5">
+            <path class="wire" d="M960,444 L960,326"/>
+            <circle class="pad" cx="960" cy="432" r="4"/>
+            <circle class="pad" cx="960" cy="326" r="4"/>
+          </g>
+          <g class="trace" data-chips="pilot" data-a="pilot,t,0.5923" data-b="@,0.51875,0.33725" data-mode="vv" data-bias="0.5">
+            <path class="wire" d="M996,444 L996,344"/>
+            <circle class="pad" cx="996" cy="432" r="4"/>
+            <circle class="pad" cx="996" cy="344" r="4"/>
+          </g>
+          <g class="trace" data-chips="how-it-works" data-a="how-it-works,l,0.5" data-b="@,0.05833,0.34510" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M350,401 L255.5,401 L206.5,352 L111.99,352"/>
+            <circle class="pad" cx="338" cy="401" r="4"/>
+            <circle class="pad" cx="111.99" cy="352" r="4"/>
+          </g>
+          <g class="trace" data-chips="machines" data-a="machines,r,0.5" data-b="@,0.94167,0.34510" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M1570,401 L1664.5,401 L1713.5,352 L1808.01,352"/>
+            <circle class="pad" cx="1582" cy="401" r="4"/>
+            <circle class="pad" cx="1808.01" cy="352" r="4"/>
+          </g>
+          <g class="trace" data-chips="pricing" data-a="pricing,t,0.5" data-b="@,0.07812,0.45686" data-mode="vh" data-bias="28">
+            <path class="wire" d="M227,563 L227,494 L199,466 L149.99,466"/>
+            <circle class="pad" cx="227" cy="551" r="4"/>
+            <circle class="pad" cx="149.99" cy="466" r="4"/>
+          </g>
+          <g class="trace" data-chips="pricing" data-a="pricing,b,0.5" data-b="@,0.05833,0.82353" data-mode="vh" data-bias="28">
+            <path class="wire" d="M227,681 L227,812 L199,840 L111.99,840"/>
+            <circle class="pad" cx="227" cy="693" r="4"/>
+            <circle class="pad" cx="111.99" cy="840" r="4"/>
+          </g>
+          <g class="trace" data-chips="pools" data-a="pools,l,0.5" data-b="@,0.12500,0.90294" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M350,921 L240,921"/>
+            <circle class="pad" cx="338" cy="921" r="4"/>
+            <circle class="pad" cx="240" cy="921" r="4"/>
+          </g>
+          <g class="trace" data-chips="docs" data-a="docs,r,0.5" data-b="@,0.94167,0.90294" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M1570,921 L1808.01,921"/>
+            <circle class="pad" cx="1582" cy="921" r="4"/>
+            <circle class="pad" cx="1808.01" cy="921" r="4"/>
+          </g>
+          <g class="trace" data-chips="" data-a="@,0.00000,0.77451" data-b="@,0.05833,0.77451" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M0,790 L111.99,790"/>
+            <circle class="pad" cx="0" cy="790" r="4"/>
+            <circle class="pad" cx="111.99" cy="790" r="4"/>
+          </g>
+          <g class="trace" data-chips="" data-a="@,1.00000,0.81863" data-b="@,0.95729,0.81863" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M1920,835 L1838,835"/>
+            <circle class="pad" cx="1920" cy="835" r="4"/>
+            <circle class="pad" cx="1838" cy="835" r="4"/>
+          </g>
+          <g class="trace" data-chips="" data-a="@,1.00000,0.39216" data-b="@,0.96354,0.39216" data-mode="hh" data-bias="0.5">
+            <path class="wire" d="M1920,400 L1850,400"/>
+            <circle class="pad" cx="1920" cy="400" r="4"/>
+            <circle class="pad" cx="1850" cy="400" r="4"/>
+          </g>
+          <g class="pulses" id="pulses">
+            <path id="pulse-glow" class="pulse pulse-glow"/>
+            <path id="pulse-core" class="pulse pulse-core"/>
+          </g>
+        </svg>
+
+        <nav class="board-chips" aria-label="Explore the board">
+          <a class="board-chip main-chip" href="#join" data-node="pilot" id="chip-pilot">
+            <span class="chip-index">FOUNDING PILOT</span>
+            <span class="main-chip-label">Join the<br>founding pilot</span>
+            <span class="chip-action">$256 for 3 months <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="board-chip small-chip" href="#how-it-works" data-node="how-it-works">
+            <span class="chip-label">How it works</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="board-chip small-chip" href="#machines" data-node="machines">
+            <span class="chip-label">Machines</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="board-chip small-chip" href="#pricing" data-node="pricing">
+            <span class="chip-label">Pricing</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="board-chip small-chip" href="#pools" data-node="pools">
+            <span class="chip-label">Pools</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="board-chip small-chip" href="#faq" data-node="faq">
+            <span class="chip-label">FAQ</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="board-chip small-chip" href="#docs" data-node="docs">
+            <span class="chip-label">Docs</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
+        <div class="intro">
+          <p class="kicker"><span class="status-dot" aria-hidden="true"></span>PHYSICAL HARDWARE FOR DEVELOPERS</p>
+          <h1 id="hero-title">Test on real PCs,<br><span>not VMs.</span></h1>
+        </div>
+        <div class="intro-side">
+          <p>Book a real machine, install your build, run your tests. We wipe it when you're done.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#join">Join the founding pilot <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#how-it-works">See how it works</a>
+          </div>
+        </div>
+
+        <figure class="checklist" data-node="check">
+          <div class="screen">
+            <div class="screen-top" aria-hidden="true"><span></span><span></span><span></span><b>TEST SESSION</b></div>
+            <ul>
+              <li><span class="tick" aria-hidden="true"></span>Machine booked</li>
+              <li><span class="tick" aria-hidden="true"></span>Your build installed</li>
+              <li><span class="tick" aria-hidden="true"></span>Tests completed</li>
+              <li><span class="tick" aria-hidden="true"></span>Results saved</li>
+            </ul>
+          </div>
+          <figcaption>Illustration of a test session</figcaption>
+          <div class="screen-stand" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="lower">
+      <section class="section" id="how-it-works" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="kicker">01 / HOW IT WORKS</p><h2 id="how-title">Four steps to a real test.</h2></div>
+          </div>
+          <ol class="grid-four chain">
+            <li class="card step"><span class="step-number">01</span><h3>Book</h3><p>Choose a machine pool and reserve the time you need.</p></li>
+            <li class="card step"><span class="step-number">02</span><h3>Install</h3><p>Set up your operating system, dependencies and build.</p></li>
+            <li class="card step"><span class="step-number">03</span><h3>Run your tests</h3><p>Test against real processors, graphics and peripherals.</p></li>
+            <li class="card step"><span class="step-number">04</span><h3>Done and wiped</h3><p>Download your results. We erase the machine for the next session.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="kicker">02 / PRICING</p><h2 id="pricing-title">Pay for the time you use.</h2></div>
+            <p class="section-note">Start with a single hour or choose a monthly plan.</p>
+          </div>
+          <div class="pricing-layout linked-pair">
+            <div class="card table-card">
+              <table>
+                <caption class="sr-only">Pricing plans in US dollars</caption>
+                <thead><tr><th scope="col">Plan</th><th scope="col">Included time</th><th scope="col">Price</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">PAYG</th><td>Use as needed</td><td><strong>$8</strong><span> / hour</span></td></tr>
+                  <tr><th scope="row">Starter</th><td>16 hours</td><td><strong>$64</strong><span> / month</span></td></tr>
+                  <tr><th scope="row">Team</th><td>64 hours</td><td><strong>$128</strong><span> / month</span></td></tr>
+                  <tr><th scope="row">Scale</th><td>256 hours</td><td><strong>$256</strong><span> / month</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <article class="card founding">
+              <p class="kicker">FOUNDING PILOT</p>
+              <h3>Help shape the first bench.</h3>
+              <p class="founding-price">$256<span>for 3 months of Team</span></p>
+              <p class="founding-copy">Three months of Team for $128 less than the regular price, paid up front.</p>
+              <a class="button button-primary" href="#join">Join the founding pilot <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="machines" aria-labelledby="machines-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="kicker">03 / MACHINES &amp; POOLS</p><h2 id="machines-title">Different hardware. All physical.</h2></div>
+            <p class="example-label">Example data</p>
+          </div>
+          <div id="pools">
+            <div class="grid-four chain machine-grid">
+          <article class="card machine">
+            <p class="kicker">POOL 01</p>
+            <h3>AMD desktop,<br class="spec-break"> RX 7800 XT</h3>
+            <p class="spec">Ryzen 7 7700<br>32 GB RAM · 1 TB SSD</p>
+            <div class="usage">
+              <div class="usage-label"><span id="usage-amd">Booked this week</span><span>64%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-amd machine-amd" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><span style="width:64%"></span></div>
+              <span class="sr-only" id="machine-amd">AMD desktop, RX 7800 XT</span>
+            </div>
+          </article>
+          <article class="card machine">
+            <p class="kicker">POOL 02</p>
+            <h3>Intel laptop,<br class="spec-break"> Arc iGPU</h3>
+            <p class="spec">Core Ultra 7<br>16 GB RAM · 512 GB SSD</p>
+            <div class="usage">
+              <div class="usage-label"><span id="usage-intel">Booked this week</span><span>38%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-intel machine-intel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"><span style="width:38%"></span></div>
+              <span class="sr-only" id="machine-intel">Intel laptop, Arc iGPU</span>
+            </div>
+          </article>
+          <article class="card machine">
+            <p class="kicker">POOL 03</p>
+            <h3>NVIDIA desktop,<br class="spec-break"> RTX 4070</h3>
+            <p class="spec">Ryzen 7 7800X3D<br>32 GB RAM · 1 TB SSD</p>
+            <div class="usage">
+              <div class="usage-label"><span id="usage-nvidia">Booked this week</span><span>78%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-nvidia machine-nvidia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78"><span style="width:78%"></span></div>
+              <span class="sr-only" id="machine-nvidia">NVIDIA desktop, RTX 4070</span>
+            </div>
+          </article>
+          <article class="card machine">
+            <p class="kicker">POOL 04</p>
+            <h3>Mixed Linux pool</h3>
+            <p class="spec">Assorted AMD and Intel PCs<br>16–32 GB RAM</p>
+            <div class="usage">
+              <div class="usage-label"><span id="usage-mixed">Booked this week</span><span>52%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-mixed machine-mixed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><span style="width:52%"></span></div>
+              <span class="sr-only" id="machine-mixed">Mixed Linux pool</span>
+            </div>
+          </article>
+            </div>
+          </div>
+          <div class="pool-note card">
+            <h3>Book a pool</h3>
+            <p>Choose the kind of hardware your test needs. We'll assign an available machine from that pool.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="kicker">04 / FAQ</p><h2 id="faq-title">Before your first session.</h2></div>
+          </div>
+          <div class="faq-grid">
+            <article class="card faq"><h3>What's installed?</h3><p>Every machine starts with a clean operating system. You can install your build, packages and anything else your tests need.</p></article>
+            <article class="card faq"><h3>How is it wiped?</h3><p>After each session, we erase the disk and reset the machine before anyone else uses it. Download your results before your session ends.</p></article>
+            <article class="card faq"><h3>What operating systems can I use?</h3><p>The pilot starts with Linux. If you need Windows or another operating system, mention it in your sign-up and we'll confirm what's available.</p></article>
+            <article class="card faq"><h3>Can I keep a machine?</h3><p>Machines are shared, so your access ends with your session. Book another session whenever you need to test again.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section docs-section" id="docs" aria-labelledby="docs-title">
+        <div class="wrap">
+          <div class="card docs">
+            <h2 id="docs-title"><span class="kicker">05 / DOCS</span></h2>
+            <p>Docs coming with the pilot</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section signup-section" id="join" aria-labelledby="join-title">
+        <div class="wrap">
+          <div class="card signup">
+            <div class="signup-copy">
+              <p class="kicker">06 / FOUNDING PILOT</p>
+              <h2 id="join-title">Put your software on real hardware.</h2>
+              <p>Tell us what you want to test and which PCs you need. This form is a preview of the founding pilot sign-up.</p>
+              <p class="signup-offer"><strong>$256</strong> for 3 months of Team</p>
+            </div>
+            <form id="signup-form" action="#join" method="post">
+              <div class="form-grid">
+                <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+                <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+                <div class="field full"><label for="company">Company <span class="optional">(optional)</span></label><input id="company" name="company" type="text" autocomplete="organization"></div>
+                <fieldset class="full">
+                  <legend>Which PCs?</legend>
+                  <div class="check-grid">
+                <label class="check-option"><input type="checkbox" name="pools" value="amd"><span>AMD desktop, RX 7800 XT</span></label>
+                <label class="check-option"><input type="checkbox" name="pools" value="intel"><span>Intel laptop, Arc iGPU</span></label>
+                <label class="check-option"><input type="checkbox" name="pools" value="nvidia"><span>NVIDIA desktop, RTX 4070</span></label>
+                <label class="check-option"><input type="checkbox" name="pools" value="mixed"><span>Mixed Linux pool</span></label>
+                  </div>
+                </fieldset>
+                <div class="field full"><label for="test-plan">What would you test?</label><textarea id="test-plan" name="test-plan" rows="4" required></textarea></div>
+              </div>
+              <div class="form-bottom">
+                <button class="button button-primary" type="submit">Join the founding pilot <span aria-hidden="true">↗</span></button>
+                <p id="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p>Berition Bench — Real PCs for real tests. Design mockup.</p></div>
+  </footer>
+</body>
+</html>

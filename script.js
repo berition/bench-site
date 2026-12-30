@@ -1,0 +1,236 @@
+(() => {
+  "use strict";
+
+  const board = document.getElementById("board");
+  const svg = document.getElementById("board-svg");
+  const traces = [...svg.querySelectorAll(".trace")];
+  const chips = [...board.querySelectorAll(".board-chip")];
+  const nodes = new Map([...board.querySelectorAll("[data-node]")].map(el => [el.dataset.node, el]));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = window.matchMedia("(max-width: 767px)");
+  const pulseCore = document.getElementById("pulse-core");
+  const pulseGlow = document.getElementById("pulse-glow");
+  const gradient = document.getElementById("lit-gradient");
+
+  let hovered = null;
+  let focused = null;
+  let timer = null;
+  let frame = null;
+  let lastIndex = -1;
+
+  const sign = n => n < 0 ? -1 : 1;
+  const round = n => Math.round(n * 100) / 100;
+
+  function endpoint(spec, rects, width, height) {
+    const p = spec.split(",");
+    if (p[0] === "@") return [Number(p[1]) * width, Number(p[2]) * height];
+    const r = rects.get(p[0]);
+    const f = Number(p[2]);
+    switch (p[1]) {
+      case "l": return [r.x, r.y + r.h * f];
+      case "r": return [r.x + r.w, r.y + r.h * f];
+      case "t": return [r.x + r.w * f, r.y];
+      default: return [r.x + r.w * f, r.y + r.h];
+    }
+  }
+
+  function route(a, b, mode, bias, scale) {
+    const [x1, y1] = a;
+    const [x2, y2] = b;
+    const dx = x2 - x1, dy = y2 - y1;
+    const ax = Math.abs(dx), ay = Math.abs(dy);
+    const sx = sign(dx), sy = sign(dy);
+    let points;
+
+    if (ax < .5 || ay < .5) {
+      points = [a, b];
+    } else {
+      if (mode === "hh" && ay > ax) { mode = "vh"; bias = 32; }
+      if (mode === "vv" && ax > ay) { mode = "hv"; bias = 32; }
+      if (mode === "hh") {
+        const lead = (ax - ay) * bias;
+        points = [a, [x1 + sx * lead, y1], [x1 + sx * (lead + ay), y2], b];
+      } else if (mode === "vv") {
+        const lead = (ay - ax) * bias;
+        points = [a, [x1, y1 + sy * lead], [x2, y1 + sy * (lead + ax)], b];
+      } else if (mode === "vh") {
+        const d = Math.min(bias * scale, ax / 2, ay / 2);
+        points = [a, [x1, y2 - sy * d], [x1 + sx * d, y2], b];
+      } else if (mode === "zb") {
+        const mid = y1 + dy * bias;
+        const d = Math.min(12, Math.abs(mid-y1)*.8, Math.abs(y2-mid)*.8, ax/3);
+        points = [a, [x1,mid-sy*d], [x1+sx*d,mid], [x2-sx*d,mid], [x2,mid+sy*d], b];
+      } else {
+        const d = Math.min(bias * scale, ax / 2, ay / 2);
+        points = [a, [x2 - sx * d, y1], [x2, y1 + sy * d], b];
+      }
+    }
+    return points.filter((p, i) => i === 0 || Math.abs(p[0] - points[i-1][0]) + Math.abs(p[1] - points[i-1][1]) > .1);
+  }
+
+  function draw() {
+    stopPulse();
+    if (mobile.matches) return;
+    const box = board.getBoundingClientRect();
+    const width = box.width, height = box.height;
+    const rects = new Map();
+    nodes.forEach((el, key) => {
+      const r = el.getBoundingClientRect();
+      rects.set(key, {x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height});
+    });
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    gradient.setAttribute("x1", width * .18);
+    gradient.setAttribute("y1", height);
+    gradient.setAttribute("x2", width * .81);
+    gradient.setAttribute("y2", height * .3);
+
+    const tablet = width < 1200;
+    traces.forEach(trace => {
+      const a = trace.dataset.a, b = trace.dataset.b;
+      const decorative = a.startsWith("@") || b.startsWith("@");
+      // Absolute decorative branches only fit the wide desktop layout.
+      trace.style.display = tablet && (decorative || b.startsWith("check")) ? "none" : "";
+      const scale = Math.min(1, width / 1920);
+      const pa = endpoint(a, rects, width, height);
+      const pb = endpoint(b, rects, width, height);
+      let mode = trace.dataset.mode;
+      let points = route(pa, pb, mode, Number(trace.dataset.bias), Math.max(.6, scale));
+
+      const d = "M" + points.map(p => p.map(round).join(",")).join(" L");
+      trace.querySelector(".wire").setAttribute("d", d);
+      const pads = trace.querySelectorAll(".pad");
+      [false, true].forEach((end, i) => {
+        const p = end ? [...points].reverse() : points;
+        const absolute = (end ? b : a).startsWith("@");
+        const len = Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]);
+        const dist = absolute ? 0 : Math.min(10, len / 2);
+        const x = p[0][0] + (p[1][0] - p[0][0]) * dist / len;
+        const y = p[0][1] + (p[1][1] - p[0][1]) * dist / len;
+        pads[i].setAttribute("cx", round(x));
+        pads[i].setAttribute("cy", round(y));
+        pads[i].setAttribute("r", width < 1400 ? 3 : 4);
+      });
+    });
+    schedule(1800);
+  }
+
+  function updateActive() {
+    const active = hovered || focused;
+    board.classList.toggle("has-active", Boolean(active));
+    const key = active ? active.dataset.node : "";
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    traces.forEach(trace => {
+      const lit = Boolean(active) && trace.dataset.chips.split(" ").includes(key);
+      trace.classList.toggle("is-lit", lit);
+      if (lit && !mobile.matches && trace.style.display !== "none") {
+        const b = trace.querySelector(".wire").getBBox();
+        minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.x + b.width);
+        minY = Math.min(minY, b.y); maxY = Math.max(maxY, b.y + b.height);
+      }
+    });
+    if (active && Number.isFinite(minX)) {
+      gradient.setAttribute("x1", minX);
+      gradient.setAttribute("y1", minY);
+      gradient.setAttribute("x2", maxX);
+      gradient.setAttribute("y2", maxY);
+    }
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener("pointerenter", e => {
+      if (e.pointerType === "touch") return;
+      hovered = chip;
+      updateActive();
+    });
+    chip.addEventListener("pointerleave", () => {
+      if (hovered === chip) hovered = null;
+      updateActive();
+    });
+    chip.addEventListener("focus", () => {
+      focused = chip;
+      hovered = null;
+      updateActive();
+    });
+    chip.addEventListener("blur", () => {
+      focused = null;
+      updateActive();
+    });
+  });
+
+  function stopPulse() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    timer = null;
+    frame = null;
+    pulseCore.style.opacity = "0";
+    pulseGlow.style.opacity = "0";
+  }
+
+  function schedule(delay) {
+    clearTimeout(timer);
+    if (reduced.matches || mobile.matches || document.hidden) return;
+    timer = setTimeout(runPulse, delay);
+  }
+
+  function mix(t) {
+    const from = [138, 92, 246], to = [63, 208, 224];
+    return "rgb(" + from.map((v, i) => Math.round(v + (to[i] - v) * t)).join(",") + ")";
+  }
+
+  function runPulse() {
+    if (reduced.matches || mobile.matches || document.hidden) return;
+    const available = traces.map((t, i) => i).filter(i =>
+      traces[i].style.display !== "none" &&
+      traces[i].dataset.chips &&
+      i !== lastIndex &&
+      traces[i].querySelector(".wire").getTotalLength() > 120
+    );
+    if (!available.length) return;
+    const index = available[Math.floor(Math.random() * available.length)];
+    lastIndex = index;
+    const source = traces[index].querySelector(".wire");
+    const length = source.getTotalLength();
+    const segment = Math.min(190, length * .5);
+    [pulseCore, pulseGlow].forEach(p => {
+      p.setAttribute("d", source.getAttribute("d"));
+      p.style.strokeDasharray = `${segment} ${length + segment * 2}`;
+    });
+
+    const duration = 5200;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const offset = segment - t * (length + segment);
+      const fade = Math.sin(Math.PI * t);
+      const color = mix(t);
+      [pulseCore, pulseGlow].forEach((p, i) => {
+        p.style.strokeDashoffset = String(offset);
+        p.style.stroke = color;
+        p.style.opacity = String(fade * (i === 0 ? .9 : .45));
+      });
+      if (t < 1 && !reduced.matches) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        stopPulse();
+        schedule(2200 + Math.random() * 3000);
+      }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  new ResizeObserver(draw).observe(board);
+  reduced.addEventListener("change", () => {
+    stopPulse();
+    schedule(1800);
+  });
+  document.addEventListener("visibilitychange", () => {
+    stopPulse();
+    if (!document.hidden) schedule(1800);
+  });
+
+  const form = document.getElementById("signup-form");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    document.getElementById("form-status").textContent = "Thanks — this is a mockup, nothing was sent.";
+  });
+})();
