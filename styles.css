@@ -599,3 +599,31 @@ td span { font-size: 14px; }
   #pricing .planned-divider + tr > th,
   #pricing .planned-divider + tr > td { padding-top: 8px; }
 }
+
+/* Notify-me form */
+.card.notify-card {
+  margin: 24px auto 0; max-width: 680px; padding: 24px 30px;
+  border-color: var(--gold-line);
+}
+.notify-form[hidden] { display: none; }
+.notify-form label {
+  display: block; margin-bottom: 8px; font: 500 13px/1.4 var(--mono);
+  text-transform: uppercase; letter-spacing: .08em; color: var(--label);
+}
+.notify-controls { display: flex; gap: 12px; min-width: 0; }
+.notify-controls input {
+  flex: 1; width: 100%; min-width: 0; min-height: 50px;
+  padding: 11px 14px; border: 1px solid var(--gold-line); border-radius: 10px;
+  background: var(--bg); color: var(--text); font-size: 16px;
+}
+.card .notify-note { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+.card .notify-status { color: var(--text); font-size: 18px; }
+.privacy-notify { margin-top: 16px; }
+@media (max-width: 767px) {
+  .card.notify-card { padding: 22px; }
+}
+@media (max-width: 420px) {
+  .notify-controls { flex-wrap: wrap; }
+  .notify-controls input { flex-basis: 100%; }
+  .notify-controls .button { width: 100%; }
+}

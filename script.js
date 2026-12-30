@@ -15,6 +15,16 @@ const CONTACT_EMAIL = "dev@berition.com";
     }
   });
 
+  const notifyForm = document.getElementById("notify-form");
+  if (notifyForm && location.hash === "#notified") {
+    setTimeout(() => {
+      const status = document.getElementById("notify-status");
+      status.textContent = "You're on the list. One email when Bench opens.";
+      notifyForm.hidden = true;
+      document.getElementById("notified").scrollIntoView({block: "center"});
+    }, 100);
+  }
+
   if (!document.getElementById("board")) return;
 
   const board = document.getElementById("board");

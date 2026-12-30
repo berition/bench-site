@@ -16,4 +16,8 @@ CONTACT_EMAIL is at the top of script.js and sets the contact address shown on p
 
 ## Sign-ups
 
-The sign-up form is completely disabled, and the page sends no data. To re-enable it later, restore the previous form and its scripts from commit 325d1ed (index.html, script.js and styles.css), merging them into the current files; set FORM_ACTION to the endpoint of a form service without analytics scripts, update the "Founding pilot opens soon" labels and links, and update privacy.html if data collection changes.
+The founding pilot sign-up form is completely disabled. To re-enable it later, restore the previous form and its scripts from commit 325d1ed (index.html, script.js and styles.css), merging them into the current files; set FORM_ACTION to the endpoint of a form service without analytics scripts, update the "Founding pilot opens soon" labels and links, and update privacy.html if data collection changes.
+
+## Launch notifications
+
+The email-only "Notify me" form in the Pricing section sends an address to FormSubmit, which delivers it by email so that visitor can be told when Bench opens. The pilot itself remains closed. The action URL is the `action` attribute of the `#notify-form` element in `index.html`; update `privacy.html` as well if the form provider changes. After submitting, visitors see a confirmation at `#notified`.
