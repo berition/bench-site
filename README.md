@@ -1,6 +1,6 @@
 # Berition Bench
 
-A static front page for Berition Bench, a planned service for testing software on real PCs. It uses plain HTML, CSS and JavaScript, with no build step.
+A static front page for Berition Bench, a planned service for testing software on real machines. It uses plain HTML, CSS and JavaScript, with no build step.
 
 ## Preview locally
 
