@@ -575,3 +575,14 @@ td span { font-size: 14px; }
 @media (min-width: 768px) and (max-width: 900px) {
   .chip-charge-note { font-size: 11px; letter-spacing: -.035em; }
 }
+
+/* Planned pricing tiers */
+.plan-tag {
+  display: inline-block; vertical-align: middle; margin-left: 8px;
+  font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+  border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px;
+  color: var(--label); white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .plan-tag { display: flex; width: fit-content; margin: 5px 0 0; font-size: 10px; letter-spacing: .04em; padding: 2px 7px; }
+}
