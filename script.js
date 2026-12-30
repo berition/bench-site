@@ -89,10 +89,23 @@
       const a = trace.dataset.a, b = trace.dataset.b;
       const decorative = a.startsWith("@") || b.startsWith("@");
       // Absolute decorative branches only fit the wide desktop layout.
-      trace.style.display = tablet && (decorative || b.startsWith("check")) ? "none" : "";
+      // Use two parallel connections at most on the narrower tablet board.
+      const extra = b.startsWith("pricing,") && a.endsWith(",0.5");
+      trace.style.display = tablet && (decorative || extra) ? "none" : "";
       const scale = Math.min(1, width / 1920);
-      const pa = endpoint(a, rects, width, height);
-      const pb = endpoint(b, rects, width, height);
+      let start = a, to = b;
+      // Straight connections between the middle-row elements on tablets.
+      if (tablet && (b.startsWith("pricing,") || b.startsWith("check,"))) {
+        const partner = rects.get(b.split(",")[0]);
+        const center = rects.get("pilot");
+        const f = Number(a.split(",")[2]);
+        const aligned = .5 + Math.sign(f - .5) * 10 / center.h;
+        start = a.split(",").slice(0,2).join(",") + "," + aligned;
+        const y = center.y + center.h * aligned;
+        to = b.split(",").slice(0,2).join(",") + "," + ((y - partner.y) / partner.h);
+      }
+      const pa = endpoint(start, rects, width, height);
+      const pb = endpoint(to, rects, width, height);
       let mode = trace.dataset.mode;
       let points = route(pa, pb, mode, Number(trace.dataset.bias), Math.max(.6, scale));
 
