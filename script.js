@@ -30,11 +30,11 @@ const CONTACT_EMAIL = "dev@berition.com";
     const pricingTable = pricingCard.querySelector("table");
     const pricingBody = pricingTable.tBodies[0];
     const yearlyPlans = {
-      Starter: { time: "192 hours", price: "$640" },
-      Team: { time: "768 hours", price: "$1,280" },
-      Lab: { time: "3,072 hours", price: "$2,560" },
-      Scale: { time: "6,144 hours", price: "$5,120" },
-      Fleet: { time: "12,288 hours", price: "$10,240" }
+      Starter: { time: "96 hours", price: "$640", rate: "~$6.67/h · ~11.1¢/min" },
+      Team: { time: "384 hours", price: "$1,280", rate: "~$3.33/h · ~5.6¢/min" },
+      Lab: { time: "1,536 hours", price: "$2,560", rate: "~$1.67/h · ~2.8¢/min" },
+      Scale: { time: "6,144 hours", price: "$5,120", rate: "~83¢/h · ~1.4¢/min" },
+      Fleet: { time: "24,576 hours", price: "$10,240", rate: "~42¢/h · ~0.7¢/min" }
     };
     const plans = [...pricingBody.rows]
       .filter(row => yearlyPlans[row.cells[0].textContent.trim()])
@@ -43,7 +43,8 @@ const CONTACT_EMAIL = "dev@berition.com";
         yearly: yearlyPlans[row.cells[0].textContent.trim()],
         time: row.cells[1].textContent,
         price: row.cells[2].querySelector("strong").textContent,
-        period: row.cells[2].querySelector("span").textContent
+        period: row.cells[2].querySelector(".pricing-period").textContent,
+        rate: row.cells[2].querySelector(".pricing-rate").textContent
       }));
 
     const header = document.createElement("div");
@@ -110,7 +111,8 @@ const CONTACT_EMAIL = "dev@berition.com";
       plans.forEach(plan => {
         plan.row.cells[1].textContent = yearly ? plan.yearly.time : plan.time;
         plan.row.cells[2].querySelector("strong").textContent = yearly ? plan.yearly.price : plan.price;
-        plan.row.cells[2].querySelector("span").textContent = yearly ? " / year" : plan.period;
+        plan.row.cells[2].querySelector(".pricing-period").textContent = yearly ? " / year" : plan.period;
+        plan.row.cells[2].querySelector(".pricing-rate").textContent = yearly ? plan.yearly.rate : plan.rate;
       });
       pricingCard.classList.toggle("is-yearly", yearly);
       pricingTable.querySelector("caption").textContent = yearly
