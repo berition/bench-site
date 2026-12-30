@@ -193,7 +193,7 @@ h1 span { color: #cbbd8e; }
   .chip-arrow { right: 1cqw; top: 1cqw; }
   .main-chip { border-radius: 1.25cqw; gap: 1.25cqw; }
   .main-chip::before { inset: .625cqw; border-radius: .78cqw; }
-  .main-chip-label { font-size: 2.8cqw; }
+  .main-chip-label { font-size: 2.65cqw; }
   .main-chip .chip-index, .chip-action { font-size: max(11px, .68cqw); }
 
   .screen { height: calc(100% - 36px); }
@@ -273,18 +273,9 @@ td span { font-size: 14px; }
 .founding-price span { font-size: 18px; letter-spacing: 0; margin-top: 10px; color: var(--text); }
 .founding-copy { margin-bottom: 28px; }
 .founding .button { margin-top: auto; }
-
-.example-label {
-  font: 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;
-  border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; color: var(--label);
-}
 .machine { display: flex; flex-direction: column; }
 .machine h3 { margin: 16px 0 12px; min-height: 2.5em; }
 .card .spec { font: 13px/1.65 var(--mono); color: var(--muted); }
-.usage { margin-top: auto; padding-top: 36px; }
-.usage-label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
-.progress { height: 6px; border-radius: 6px; background: #303b2b; overflow: hidden; }
-.progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--cyan)); }
 .preorder-intro {
   margin-top: 44px; display: flex; align-items: center; gap: 28px;
   padding: 22px 30px;
@@ -306,30 +297,6 @@ td span { font-size: 14px; }
 .signup-copy > p:not(.kicker) { margin-top: 22px; max-width: 420px; }
 .card .signup-offer { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--border); }
 .signup-offer strong { color: var(--text); font-size: 30px; font-weight: 550; margin-right: 8px; }
-.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 18px; }
-.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.full { grid-column: 1 / -1; }
-label, legend { font-size: 15px; font-weight: 500; color: var(--text); }
-.optional { color: var(--muted); font-weight: 400; }
-input:not([type=checkbox]), textarea {
-  width: 100%; min-height: 48px; padding: 11px 14px;
-  border: 1px solid #77816a; border-radius: 9px;
-  background: #0b110a; color: var(--text); font-size: 16px;
-}
-textarea { resize: vertical; min-height: 112px; }
-input:focus-visible, textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 10px; }
-.check-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-.check-option {
-  display: flex; align-items: center; gap: 11px; min-height: 48px;
-  padding: 10px 12px; border: 1px solid #56624a; border-radius: 9px;
-  font-size: 14px; font-weight: 400; line-height: 1.3; cursor: pointer;
-}
-.check-option:has(input:checked) { border-color: var(--cyan); background: #1b2b25; }
-input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; accent-color: var(--cyan); }
-.form-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
-#form-status { color: #c7eee7; font-size: 15px; }
 .site-footer { border-top: 1px solid rgba(160,138,74,.28); padding: 28px 0; background: #050705; }
 .site-footer p { font: 12px/1.6 var(--mono); color: var(--muted); }
 
@@ -434,7 +401,6 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   
   .section-head { display: block; margin-bottom: 26px; }
   .section-head > :last-child:not(:first-child) { margin-top: 14px; }
-  .example-label { display: inline-block; }
   .card { padding: 22px; border-radius: 13px; }
   .grid-four, .faq-grid, .pricing-layout { grid-template-columns: 1fr; gap: 22px; }
   .chain > .card:not(:first-child)::before,
@@ -461,24 +427,12 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   .founding { padding: 26px 22px; }
   .card .founding-price { font-size: 58px; }
   .machine h3 { min-height: 0; }
-  .usage { padding-top: 24px; }
   .preorder-intro { margin-top: 22px; display: block; }
   .preorder-intro h3 { margin-bottom: 6px; }
   
   .docs-section { padding: 30px 0 26px; }
   .docs { align-items: flex-start; flex-direction: column; gap: 8px; }
   .signup { grid-template-columns: 1fr; gap: 30px; padding: 24px 18px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .check-grid { grid-template-columns: 1fr; }
-  .form-bottom .button { width: 100%; }
-}
-
-.card .preorder-note {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(190,177,128,.18);
-  color: var(--label);
-  font: 12px/1.5 var(--mono);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -568,23 +522,7 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
 /* Pre-orders and sign-up */
 .preorder-intro { margin: 0 0 36px; }
 .card.preorder-intro p { color: var(--text); }
-.card .example-note {
-  font: 11px/1.5 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  margin-bottom: 8px;
-}
 .card .pilot-terms { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.form-bottom .pilot-terms { order: 3; flex-basis: 100%; margin-top: 0; }
-.honeypot {
-  position: absolute !important;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.thanks-anchor { flex-basis: 100%; height: 0; scroll-margin-top: calc(var(--header) + 80px); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .footer-inner a, .privacy-page a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .footer-inner a { font: 12px/1.6 var(--mono); }
@@ -608,4 +546,32 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
 }
 @media (min-width: 1200px) and (max-width: 1399px) {
   .board [data-node="check"] { --x: 63.0208%; --w: 31.1458%; }
+}
+
+/* Current machine, story and upcoming sign-ups */
+.card.machine h3 { margin: 0; min-height: 0; color: var(--text); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.4; }
+.card.why { padding: 44px; }
+.card.why > p:last-child { margin-top: 24px; max-width: 1050px; color: var(--text); font-size: clamp(19px, 1.65vw, 25px); line-height: 1.5; letter-spacing: -.015em; }
+.planned-machines { margin-top: 30px; }
+.planned-machines h3 { font-size: 20px; font-weight: 550; margin-bottom: 14px; }
+.planned-machines ul { display: flex; flex-wrap: wrap; gap: 8px 0; color: var(--muted); }
+.planned-machines li + li::before { content: "·"; margin: 0 16px; color: var(--gold); }
+.chip-charge-note { margin-top: -12px; font-family: var(--mono); font-size: 13px; line-height: 1.35; color: var(--muted); }
+.button-status, .button-status:hover { background: #2b3825; color: var(--text); border-color: rgba(203,189,142,.55); cursor: default; }
+.signup-soon { align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 0; }
+.signup .card .pilot-terms, .card .signup-soon .pilot-terms { margin-top: 0; }
+@media (min-width: 1200px) {
+  .chip-charge-note { margin-top: -.65cqw; font-size: max(11px, .68cqw); }
+}
+@media (max-width: 767px) {
+  .card.why { padding: 22px; }
+  .planned-machines { margin-top: 24px; }
+  .planned-machines ul { flex-direction: column; }
+  .planned-machines li + li::before { content: none; }
+  .chip-charge-note { margin-top: -5px; }
+  .signup-soon .button { width: 100%; }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .chip-charge-note { font-size: 11px; letter-spacing: -.035em; }
 }

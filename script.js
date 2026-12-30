@@ -1,5 +1,4 @@
 // Site configuration
-const FORM_ACTION = "https://formsubmit.co/dev@berition.com";
 const CONTACT_EMAIL = "dev@berition.com";
 
 (() => {
@@ -327,42 +326,4 @@ const CONTACT_EMAIL = "dev@berition.com";
   }
   startTerminal();
   reduced.addEventListener("change", startTerminal);
-
-  const form = document.getElementById("signup-form");
-  const formStatus = document.getElementById("form-status");
-  const nextField = form.elements.namedItem("_next");
-
-  function configureForm() {
-    if (FORM_ACTION) {
-      form.setAttribute("action", FORM_ACTION);
-      form.setAttribute("method", "post");
-      nextField.value = window.location.origin + window.location.pathname + "#thanks";
-    } else {
-      form.removeAttribute("action");
-    }
-  }
-  configureForm();
-
-  function showThanks() {
-    if (window.location.hash === "#thanks") {
-      formStatus.textContent = "Thanks — your sign-up was sent.";
-      document.getElementById("join").scrollIntoView({block: "start"});
-    }
-  }
-  showThanks();
-  window.addEventListener("hashchange", showThanks);
-
-  form.addEventListener("submit", event => {
-    if (form.elements.namedItem("_honey").value) {
-      event.preventDefault();
-      return;
-    }
-    if (!FORM_ACTION) {
-      event.preventDefault();
-      formStatus.textContent = "Thanks — this is a mockup, nothing was sent.";
-      return;
-    }
-    configureForm();
-    // Allow the browser's normal POST to the form service.
-  });
 })();
