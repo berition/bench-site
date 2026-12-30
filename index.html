@@ -20,7 +20,7 @@
       <nav class="header-nav" aria-label="Main">
         <a href="#how-it-works">How it works</a>
         <a href="#pricing">Pricing</a>
-        <a href="#machines">Planned machines</a>
+        <a href="#machines">Pre-orders</a>
       </nav>
       <a class="button button-primary header-cta" href="#join">Join the founding pilot</a>
     </div>
@@ -81,12 +81,12 @@
             <circle class="pad" cx="1167" cy="633" r="4"/>
             <circle class="pad" cx="1328" cy="633" r="4"/>
           </g>
-          <g class="trace" data-chips="pilot pools" data-a="pilot,b,0.1769" data-b="pools,t,0.5" data-mode="zb" data-bias="0.28">
+          <g class="trace" data-chips="pilot preorders" data-a="pilot,b,0.1769" data-b="preorders,t,0.5" data-mode="zb" data-bias="0.28">
             <path class="wire" d="M833.99,800 L833.99,806.48 L821.99,818.48 L477,818.48 L465,830.48 L465,866"/>
             <circle class="pad" cx="833.99" cy="803.24" r="4"/>
             <circle class="pad" cx="465" cy="854" r="4"/>
           </g>
-          <g class="trace" data-chips="pilot pools" data-a="pilot,b,0.2385" data-b="pools,t,0.6043" data-mode="zb" data-bias="0.6">
+          <g class="trace" data-chips="pilot preorders" data-a="pilot,b,0.2385" data-b="preorders,t,0.6043" data-mode="zb" data-bias="0.6">
             <path class="wire" d="M858.01,800 L858.01,827.6 L846.01,839.6 L500.99,839.6 L488.99,851.6 L488.99,866"/>
             <circle class="pad" cx="858.01" cy="812" r="4"/>
             <circle class="pad" cx="488.99" cy="858.8" r="4"/>
@@ -146,7 +146,7 @@
             <circle class="pad" cx="227" cy="693" r="4"/>
             <circle class="pad" cx="111.99" cy="840" r="4"/>
           </g>
-          <g class="trace" data-chips="pools" data-a="pools,l,0.5" data-b="@,0.12500,0.90294" data-mode="hh" data-bias="0.5">
+          <g class="trace" data-chips="preorders" data-a="preorders,l,0.5" data-b="@,0.12500,0.90294" data-mode="hh" data-bias="0.5">
             <path class="wire" d="M350,921 L240,921"/>
             <circle class="pad" cx="338" cy="921" r="4"/>
             <circle class="pad" cx="240" cy="921" r="4"/>
@@ -192,8 +192,8 @@
           <a class="board-chip small-chip" href="#pricing" data-node="pricing">
             <span class="chip-label">Pricing</span><span class="chip-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="board-chip small-chip" href="#pools" data-node="pools">
-            <span class="chip-label">Pools</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          <a class="board-chip small-chip" href="#preorders" data-node="preorders">
+            <span class="chip-label">Pre-orders</span><span class="chip-arrow" aria-hidden="true">↗</span>
           </a>
           <a class="board-chip small-chip" href="#faq" data-node="faq">
             <span class="chip-label">FAQ</span><span class="chip-arrow" aria-hidden="true">↗</span>
@@ -215,18 +215,12 @@
           </div>
         </div>
 
-        <figure class="checklist" data-node="check">
+        <figure class="checklist terminal" data-node="check">
           <div class="screen">
-            <div class="screen-top" aria-hidden="true"><span></span><span></span><span></span><b>TEST SESSION</b></div>
-            <ul>
-              <li><span class="tick" aria-hidden="true"></span>Session reserved</li>
-              <li><span class="tick" aria-hidden="true"></span>Your build installed</li>
-              <li><span class="tick" aria-hidden="true"></span>Tests completed</li>
-              <li><span class="tick" aria-hidden="true"></span>Results saved</li>
-            </ul>
+            <div class="screen-top" aria-hidden="true"><span></span><span></span><span></span><b>TERMINAL</b></div>
+            <div class="terminal-body" id="terminal-body" aria-live="off"><div class="terminal-line"><span class="t-cmd">$ list_catalog</span><span class="t-arrow"> → </span><span class="t-out">1 free</span></div><div class="terminal-line"><span class="t-cmd">$ book_machine intel-mini-01 --minutes 30</span><span class="t-arrow"> → </span><span class="t-out">booked</span></div><div class="terminal-line"><span class="t-cmd">$ boot_iso demiarch.iso</span><span class="t-arrow"> → </span><span class="t-out">booting</span></div><div class="terminal-line"><span class="t-cmd">$ run_tests ./smoke.sh</span><span class="t-arrow"> → </span><span class="t-out">14 passed, 0 failed</span></div><div class="terminal-line"><span class="t-cmd">$ release_wipe</span><span class="t-arrow"> → </span><span class="t-out">wiped and checked</span></div></div>
           </div>
-          <figcaption>Illustration of a test session</figcaption>
-          <div class="screen-stand" aria-hidden="true"></div>
+          <figcaption>Planned agent interface</figcaption>
         </figure>
       </div>
     </section>
@@ -238,7 +232,7 @@
             <div><p class="kicker">01 / HOW IT WORKS</p><h2 id="how-title">Four steps to a real test.</h2></div>
           </div>
           <ol class="grid-four chain">
-            <li class="card step"><span class="step-number">01</span><h3>Book</h3><p>Choose a machine pool and reserve the time you need.</p></li>
+            <li class="card step"><span class="step-number">01</span><h3>Book</h3><p>Choose a machine and reserve the time you need.</p></li>
             <li class="card step"><span class="step-number">02</span><h3>Install</h3><p>Set up your operating system, dependencies and build.</p></li>
             <li class="card step"><span class="step-number">03</span><h3>Run your tests</h3><p>Test against real processors, graphics and peripherals.</p></li>
             <li class="card step"><span class="step-number">04</span><h3>Done and wiped</h3><p>Download your results. We erase the machine for the next session.</p></li>
@@ -269,8 +263,9 @@
               <p class="kicker">FOUNDING PILOT</p>
               <h3>Help shape the first bench.</h3>
               <p class="founding-price">$256<span>for 3 months of Team</span></p>
-              <p class="founding-copy">Three months of Team for $128 less than the regular price, paid up front.</p>
+              <p class="founding-copy">Three months of Team for $128 less than the regular price.</p>
               <a class="button button-primary" href="#join">Join the founding pilot <span aria-hidden="true">↗</span></a>
+              <p class="pilot-terms">Founding pilot: $256 once for 3 months of Team, starting when your account is activated. Doesn't renew. Nothing is charged at sign-up.</p>
             </article>
           </div>
         </div>
@@ -279,60 +274,63 @@
       <section class="section" id="machines" aria-labelledby="machines-title">
         <div class="wrap">
           <div class="section-head">
-            <div><p class="kicker">03 / MACHINES &amp; POOLS</p><h2 id="machines-title">Planned machines</h2></div>
+            <div><p class="kicker">03 / MACHINES</p><h2 id="machines-title">Machine pre-orders</h2></div>
             <p class="example-label">Example data</p>
           </div>
-          <div id="pools">
+          <div id="preorders">
+            <div class="preorder-intro card">
+              <p>Launch machine: Intel business mini PC (first node, being set up). Planned next: AMD mini PC, ThinkPad-class laptop, NVIDIA desktop. Each one is added as its pre-orders fill.</p>
+            </div>
             <div class="grid-four chain machine-grid">
           <article class="card machine">
-            <p class="kicker">PLANNED POOL 01</p>
-            <h3>AMD desktop,<br class="spec-break"> RX 7800 XT</h3>
-            <p class="spec">Ryzen 7 7700<br>32 GB RAM · 1 TB SSD</p>
+            <p class="kicker">LAUNCH MACHINE</p>
+            <h3>Intel business mini PC</h3>
+            <p class="spec">Being set up</p>
             <div class="usage">
-              <div class="usage-label"><span id="usage-amd">$960 of $1,500 funded</span><span>64%</span></div>
-              <div class="progress" role="meter" aria-labelledby="usage-amd machine-amd" aria-valuemin="0" aria-valuemax="1500" aria-valuenow="960" aria-valuetext="$960 of $1,500 funded"><span style="width:64%"></span></div>
-              <span class="sr-only" id="machine-amd">AMD desktop, RX 7800 XT</span>
+              <p class="example-note">Example data</p>
+              <div class="usage-label"><span id="usage-intel">$960 of $1,500 pre-ordered</span><span>64%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-intel machine-intel" aria-valuemin="0" aria-valuemax="1500" aria-valuenow="960" aria-valuetext="$960 of $1,500 pre-ordered, example data"><span style="width:64%"></span></div>
+              <span class="sr-only" id="machine-intel">Intel business mini PC</span>
             </div>
-            <p class="fund-note">Funders get 2x credits and first use</p>
+            <p class="preorder-note">Prepay $1, get $2 in credits · booking priority for the largest pre-orders</p>
           </article>
           <article class="card machine">
-            <p class="kicker">PLANNED POOL 02</p>
-            <h3>Intel laptop,<br class="spec-break"> Arc iGPU</h3>
-            <p class="spec">Core Ultra 7<br>16 GB RAM · 512 GB SSD</p>
+            <p class="kicker">PRE-ORDER 02</p>
+            <h3>AMD mini PC</h3>
+            <p class="spec">Planned</p>
             <div class="usage">
-              <div class="usage-label"><span id="usage-intel">$380 of $1,000 funded</span><span>38%</span></div>
-              <div class="progress" role="meter" aria-labelledby="usage-intel machine-intel" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="380" aria-valuetext="$380 of $1,000 funded"><span style="width:38%"></span></div>
-              <span class="sr-only" id="machine-intel">Intel laptop, Arc iGPU</span>
+              <p class="example-note">Example data</p>
+              <div class="usage-label"><span id="usage-amd">$380 of $1,000 pre-ordered</span><span>38%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-amd machine-amd" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="380" aria-valuetext="$380 of $1,000 pre-ordered, example data"><span style="width:38%"></span></div>
+              <span class="sr-only" id="machine-amd">AMD mini PC</span>
             </div>
-            <p class="fund-note">Funders get 2x credits and first use</p>
+            <p class="preorder-note">Prepay $1, get $2 in credits · booking priority for the largest pre-orders</p>
           </article>
           <article class="card machine">
-            <p class="kicker">PLANNED POOL 03</p>
-            <h3>NVIDIA desktop,<br class="spec-break"> RTX 4070</h3>
-            <p class="spec">Ryzen 7 7800X3D<br>32 GB RAM · 1 TB SSD</p>
+            <p class="kicker">PRE-ORDER 03</p>
+            <h3>ThinkPad-class laptop</h3>
+            <p class="spec">Planned</p>
             <div class="usage">
-              <div class="usage-label"><span id="usage-nvidia">$1,560 of $2,000 funded</span><span>78%</span></div>
-              <div class="progress" role="meter" aria-labelledby="usage-nvidia machine-nvidia" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="1560" aria-valuetext="$1,560 of $2,000 funded"><span style="width:78%"></span></div>
-              <span class="sr-only" id="machine-nvidia">NVIDIA desktop, RTX 4070</span>
+              <p class="example-note">Example data</p>
+              <div class="usage-label"><span id="usage-thinkpad">$1,300 of $2,500 pre-ordered</span><span>52%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-thinkpad machine-thinkpad" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="1300" aria-valuetext="$1,300 of $2,500 pre-ordered, example data"><span style="width:52%"></span></div>
+              <span class="sr-only" id="machine-thinkpad">ThinkPad-class laptop</span>
             </div>
-            <p class="fund-note">Funders get 2x credits and first use</p>
+            <p class="preorder-note">Prepay $1, get $2 in credits · booking priority for the largest pre-orders</p>
           </article>
           <article class="card machine">
-            <p class="kicker">PLANNED POOL 04</p>
-            <h3>Mixed Linux pool</h3>
-            <p class="spec">Assorted AMD and Intel PCs<br>16–32 GB RAM</p>
+            <p class="kicker">PRE-ORDER 04</p>
+            <h3>NVIDIA desktop</h3>
+            <p class="spec">Planned</p>
             <div class="usage">
-              <div class="usage-label"><span id="usage-mixed">$1,300 of $2,500 funded</span><span>52%</span></div>
-              <div class="progress" role="meter" aria-labelledby="usage-mixed machine-mixed" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="1300" aria-valuetext="$1,300 of $2,500 funded"><span style="width:52%"></span></div>
-              <span class="sr-only" id="machine-mixed">Mixed Linux pool</span>
+              <p class="example-note">Example data</p>
+              <div class="usage-label"><span id="usage-nvidia">$1,560 of $2,000 pre-ordered</span><span>78%</span></div>
+              <div class="progress" role="meter" aria-labelledby="usage-nvidia machine-nvidia" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="1560" aria-valuetext="$1,560 of $2,000 pre-ordered, example data"><span style="width:78%"></span></div>
+              <span class="sr-only" id="machine-nvidia">NVIDIA desktop</span>
             </div>
-            <p class="fund-note">Funders get 2x credits and first use</p>
+            <p class="preorder-note">Prepay $1, get $2 in credits · booking priority for the largest pre-orders</p>
           </article>
             </div>
-          </div>
-          <div class="pool-note card">
-            <h3>Help fund a pool</h3>
-            <p>These hardware pools are planned. Back the kind of PC you want to test on to help bring that pool online.</p>
           </div>
         </div>
       </section>
@@ -343,10 +341,12 @@
             <div><p class="kicker">04 / FAQ</p><h2 id="faq-title">Before your first session.</h2></div>
           </div>
           <div class="faq-grid">
-            <article class="card faq"><h3>What's installed?</h3><p>Every machine starts with a clean operating system. You can install your build, packages and anything else your tests need.</p></article>
-            <article class="card faq"><h3>How is it wiped?</h3><p>After each session, we erase the disk and reset the machine before anyone else uses it. Download your results before your session ends.</p></article>
-            <article class="card faq"><h3>What operating systems can I use?</h3><p>The pilot starts with Linux. If you need Windows or another operating system, mention it in your sign-up and we'll confirm what's available.</p></article>
-            <article class="card faq"><h3>Can I keep a machine?</h3><p>Machines are shared, so your access ends with your session. Book another session whenever you need to test again.</p></article>
+            <article class="card faq"><h3>When can I start?</h3><p>Founding pilots start once the first machine is online. We'll email you a start date, and you're not charged until it's confirmed.</p></article>
+            <article class="card faq"><h3>What can I install?</h3><p>Anything that boots on a standard x86 PC from an ISO or image: Linux distributions, BSDs, or Windows with your own license.</p></article>
+            <article class="card faq"><h3>Can I see the BIOS?</h3><p>Yes. The screen is captured from power-on through a hardware KVM, so you see firmware, boot menus and installers just like you would at a desk.</p></article>
+            <article class="card faq"><h3>What about my data?</h3><p>Test machines are on their own isolated network, and every drive is wiped and checked after each session. Don't put production secrets on a test machine.</p></article>
+            <article class="card faq"><h3>What's a machine pre-order?</h3><p>Pre-order time on a machine we plan to build. Every $1 you prepay gets you $2 in credits for that machine. Credits can only be used for testing time on that machine. They aren't ownership or an investment, they don't earn anything, and they can't be cashed out or transferred. The largest pre-orders get booking priority when the machine goes live. Pre-orders open once our terms are published.</p></article>
+            <article class="card faq"><h3>Why not just buy a PC?</h3><p>For one machine, you probably should. Bench is for when you need many different PCs, or an agent or CI job that needs real hardware on demand without the upkeep.</p></article>
           </div>
         </div>
       </section>
@@ -366,27 +366,37 @@
             <div class="signup-copy">
               <p class="kicker">06 / FOUNDING PILOT</p>
               <h2 id="join-title">Put your software on real hardware.</h2>
-              <p>Tell us what you want to test and which planned PCs interest you. This form is a preview of the founding pilot sign-up.</p>
+              <p>Tell us what you want to test and which planned machines interest you.</p>
               <p class="signup-offer"><strong>$256</strong> for 3 months of Team</p>
             </div>
-            <form id="signup-form" action="#join" method="post">
+            <form id="signup-form" method="post">
               <div class="form-grid">
                 <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
                 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-                <div class="field full"><label for="company">Company <span class="optional">(optional)</span></label><input id="company" name="company" type="text" autocomplete="organization"></div>
+                <div class="field full"><label for="company">Company or project <span class="optional">(optional)</span></label><input id="company" name="company" type="text" autocomplete="organization"></div>
                 <fieldset class="full">
                   <legend>Which planned PCs?</legend>
                   <div class="check-grid">
-                <label class="check-option"><input type="checkbox" name="pools" value="amd"><span>AMD desktop, RX 7800 XT</span></label>
-                <label class="check-option"><input type="checkbox" name="pools" value="intel"><span>Intel laptop, Arc iGPU</span></label>
-                <label class="check-option"><input type="checkbox" name="pools" value="nvidia"><span>NVIDIA desktop, RTX 4070</span></label>
-                <label class="check-option"><input type="checkbox" name="pools" value="mixed"><span>Mixed Linux pool</span></label>
+                <label class="check-option"><input type="checkbox" name="machines" value="intel"><span>Intel business mini PC</span></label>
+                <label class="check-option"><input type="checkbox" name="machines" value="amd"><span>AMD mini PC</span></label>
+                <label class="check-option"><input type="checkbox" name="machines" value="thinkpad"><span>ThinkPad-class laptop</span></label>
+                <label class="check-option"><input type="checkbox" name="machines" value="nvidia"><span>NVIDIA desktop</span></label>
                   </div>
                 </fieldset>
                 <div class="field full"><label for="test-plan">What would you test?</label><textarea id="test-plan" name="test-plan" rows="4" required></textarea></div>
               </div>
+              <div class="honeypot" aria-hidden="true">
+                <label for="website-extra">Leave this field empty</label>
+                <input id="website-extra" type="text" name="_honey" tabindex="-1" autocomplete="off">
+              </div>
+              <input type="hidden" name="_next" value="">
+              <input type="hidden" name="_subject" value="Berition Bench sign-up">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
               <div class="form-bottom">
                 <button class="button button-primary" type="submit">Join the founding pilot <span aria-hidden="true">↗</span></button>
+                <p class="pilot-terms form-terms">Founding pilot: $256 once for 3 months of Team, starting when your account is activated. Doesn't renew. Nothing is charged at sign-up.</p>
+                <div id="thanks" class="thanks-anchor"></div>
                 <p id="form-status" role="status" aria-live="polite"></p>
               </div>
             </form>
@@ -397,7 +407,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><p>Berition Bench — Real PCs for real tests. Design mockup.</p></div>
+    <div class="wrap footer-inner"><p>Berition Bench — Real PCs for real tests.</p><a href="privacy.html">Privacy</a></div>
   </footer>
 </body>
 </html>

@@ -173,7 +173,7 @@ h1 span { color: #cbbd8e; }
 .board [data-node="how-it-works"] { --x:18.2292%; --y:33.5294%; --w:11.9792%; --h:11.5686%; }
 .board [data-node="machines"] { --x:69.7917%; --y:33.5294%; --w:11.9792%; --h:11.5686%; }
 .board [data-node="pricing"] { --x:5.8333%; --y:55.1961%; --w:11.9792%; --h:11.5686%; }
-.board [data-node="pools"] { --x:18.2292%; --y:84.9020%; --w:11.9792%; --h:10.7843%; }
+.board [data-node="preorders"] { --x:18.2292%; --y:84.9020%; --w:11.9792%; --h:10.7843%; }
 .board [data-node="faq"] { --x:44.0104%; --y:84.9020%; --w:11.9792%; --h:10.7843%; }
 .board [data-node="docs"] { --x:69.7917%; --y:84.9020%; --w:11.9792%; --h:10.7843%; }
 .board [data-node="check"] { --x:69.7917%; --y:50.0000%; --w:24.3750%; --h:26.8627%; }
@@ -285,11 +285,11 @@ td span { font-size: 14px; }
 .usage-label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
 .progress { height: 6px; border-radius: 6px; background: #303b2b; overflow: hidden; }
 .progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--cyan)); }
-.pool-note {
+.preorder-intro {
   margin-top: 44px; display: flex; align-items: center; gap: 28px;
   padding: 22px 30px;
 }
-.pool-note h3 { font-size: 18px; white-space: nowrap; }
+.preorder-intro h3 { font-size: 18px; white-space: nowrap; }
 
 .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px 44px; position: relative; }
 .faq p { margin-top: 12px; }
@@ -342,7 +342,7 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   .board {
     display: grid;
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.12fr) minmax(0, 1.06fr);
-    grid-template-rows: auto auto 124px 286px 130px;
+    grid-template-rows: auto auto 124px 286px 130px 282px;
     padding: 42px 32px 44px;
     column-gap: 64px;
     row-gap: 0;
@@ -359,8 +359,8 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   .board [data-node="machines"] { grid-column: 3; grid-row: 3; margin-top: 30px; }
   .board [data-node="pricing"] { grid-column: 1; grid-row: 4; }
   .board [data-node="pilot"] { grid-column: 2; grid-row: 4; height: 250px; }
-  .board [data-node="pools"] { grid-column: 1; grid-row: 5; margin-top: 24px; }
-  .board [data-node="faq"] { grid-column: 2; grid-row: 5; margin-top: 24px; }
+  .board [data-node="preorders"] { grid-column: 3; grid-row: 4; }
+  .board [data-node="faq"] { grid-column: 1; grid-row: 5; margin-top: 24px; }
   .board [data-node="docs"] { grid-column: 3; grid-row: 5; margin-top: 24px; }
   .main-chip { padding: 18px 12px; gap: 14px; border-radius: 18px; }
   .board [data-node="pilot"], .board .checklist { align-self: start; margin-top: 24px; }
@@ -369,21 +369,12 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   .main-chip::before { inset: 8px; }
 
   .board .checklist {
-    position: relative; inset: auto; grid-column: 3; grid-row: 4;
-    width: 100%; height: 250px; justify-self: stretch; align-self: start; margin-top: 24px;
+    position: relative; inset: auto; grid-column: 1 / -1; grid-row: 6;
+    width: 100%; height: 238px; justify-self: stretch; align-self: end; margin-top: 0;
   }
-  .screen { height: 224px; padding: 6px; }
+  .screen { height: 208px; padding: 6px; }
   .screen-top { height: 28px; padding: 0 8px; gap: 5px; }
-  .screen ul {
-    grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0,1fr));
-    gap: 0; padding: 6px 12px; height: calc(100% - 28px);
-  }
-  .screen li {
-    font-size: 14px; gap: 9px; line-height: 1.25;
-    border-bottom: 1px solid rgba(190,177,128,.12);
-  }
-  .screen li:last-child { border-bottom: 0; }
-  .checklist figcaption { padding-top: 9px; font-size: 11px; line-height: 1.4; }
+  .checklist figcaption { padding-top: 10px; font-size: 11px; line-height: 1.4; }
 
   .grid-four { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 44px; }
   .chain > .card:nth-child(odd)::before { display: none; }
@@ -471,8 +462,8 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   .card .founding-price { font-size: 58px; }
   .machine h3 { min-height: 0; }
   .usage { padding-top: 24px; }
-  .pool-note { margin-top: 22px; display: block; }
-  .pool-note h3 { margin-bottom: 6px; }
+  .preorder-intro { margin-top: 22px; display: block; }
+  .preorder-intro h3 { margin-bottom: 6px; }
   
   .docs-section { padding: 30px 0 26px; }
   .docs { align-items: flex-start; flex-direction: column; gap: 8px; }
@@ -482,7 +473,7 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   .form-bottom .button { width: 100%; }
 }
 
-.card .fund-note {
+.card .preorder-note {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid rgba(190,177,128,.18);
@@ -512,7 +503,7 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
 @media (max-width: 767px) {
   .docs { gap: 8px; }
 }
-#pools { scroll-margin-top: calc(var(--header) + 16px); }
+#preorders { scroll-margin-top: calc(var(--header) + 16px); }
 
 .machine h3 { text-wrap: balance; }
 @media (min-width: 1200px) {
@@ -532,4 +523,89 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; acc
   .screen li { font-size: 13px; }
   .screen ul { padding-inline: 10px; }
   .header-nav { gap: 10px; }
+}
+
+/* Planned agent interface */
+.checklist.terminal .screen {
+  container-type: inline-size;
+  border-color: #cbbd8e;
+  display: flex;
+  flex-direction: column;
+}
+.terminal-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 3.05cqi;
+  font-variant-ligatures: none;
+  line-height: 1.45;
+  color: var(--text);
+}
+.terminal-line { white-space: pre; }
+.t-out { color: #b9d5b0; }
+.t-arrow { color: var(--label); }
+.t-hidden { visibility: hidden; }
+@media (min-width: 1200px) {
+  /* Wider terminal keeps each planned call on a single line. */
+  .board .checklist.terminal {
+    --x: 64.5833%;
+    --w: 29.5833%;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .board [data-node="preorders"] { align-self: start; margin-top: 105px; }
+  .terminal-body { font-size: 15px; padding: 8px 18px; }
+}
+@media (max-width: 767px) {
+  .checklist.terminal { height: 260px; }
+  .terminal-body { font-size: 2.75cqi; padding: 8px 6px; }
+}
+
+/* Pre-orders and sign-up */
+.preorder-intro { margin: 0 0 36px; }
+.card.preorder-intro p { color: var(--text); }
+.card .example-note {
+  font: 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+.card .pilot-terms { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.form-bottom .pilot-terms { order: 3; flex-basis: 100%; margin-top: 0; }
+.honeypot {
+  position: absolute !important;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.thanks-anchor { flex-basis: 100%; height: 0; scroll-margin-top: calc(var(--header) + 80px); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.footer-inner a, .privacy-page a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.footer-inner a { font: 12px/1.6 var(--mono); }
+.privacy-page { min-height: 100vh; padding: 64px 0; background: linear-gradient(160deg,#1f2a1a,#050705 75%); }
+.privacy-page .card { max-width: 760px; margin: 0 auto; padding: 40px; }
+.privacy-page h1 { font-size: clamp(36px,5vw,52px); margin: 24px 0; }
+.privacy-page .card > p { color: var(--text); }
+@media (max-width: 767px) {
+  .preorder-intro { margin-bottom: 22px; }
+  .privacy-page { padding: 28px 0; }
+  .privacy-page .card { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-hidden { visibility: visible; }
+}
+@media (max-width: 767px) {
+  .checklist.terminal { height: auto; }
+  .checklist.terminal .screen { height: auto; min-height: 260px; }
+  .terminal-body { font-size: 12px; padding: 12px 10px; gap: 12px; }
+  .terminal-line { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2ch; text-indent: -2ch; }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .board [data-node="check"] { --x: 63.0208%; --w: 31.1458%; }
 }

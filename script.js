@@ -1,5 +1,22 @@
+// Site configuration
+const FORM_ACTION = "https://formsubmit.co/dev@berition.com";
+const CONTACT_EMAIL = "dev@berition.com";
+
 (() => {
   "use strict";
+
+  document.querySelectorAll("[data-contact-email]").forEach(el => {
+    if (CONTACT_EMAIL) {
+      const link = document.createElement("a");
+      link.href = "mailto:" + CONTACT_EMAIL;
+      link.textContent = CONTACT_EMAIL;
+      el.replaceWith(link);
+    } else {
+      el.textContent = "[contact email]";
+    }
+  });
+
+  if (!document.getElementById("board")) return;
 
   const board = document.getElementById("board");
   const svg = document.getElementById("board-svg");
@@ -86,16 +103,40 @@
 
     const tablet = width < 1200;
     traces.forEach(trace => {
-      const a = trace.dataset.a, b = trace.dataset.b;
+      let a = trace.dataset.a, b = trace.dataset.b;
+      let mode = trace.dataset.mode;
       const decorative = a.startsWith("@") || b.startsWith("@");
-      // Absolute decorative branches only fit the wide desktop layout.
-      // Use two parallel connections at most on the narrower tablet board.
-      const extra = b.startsWith("pricing,") && a.endsWith(",0.5");
-      trace.style.display = tablet && (decorative || extra) ? "none" : "";
+      let hidden = tablet && (decorative || (b.startsWith("pricing,") && a.endsWith(",0.5")));
+      if (!("originalChips" in trace.dataset)) trace.dataset.originalChips = trace.dataset.chips;
+      trace.dataset.chips = trace.dataset.originalChips;
+
+      if (tablet) {
+        // Pre-orders sits to the right of the central chip; the terminal is below.
+        if (b.startsWith("check,")) {
+          b = b.replace("check,", "preorders,");
+          trace.dataset.chips = "pilot preorders";
+        } else if (b.startsWith("preorders,")) {
+          if (b === "preorders,t,0.5") {
+            a = "docs,b,0.5";
+            b = "check,t," + ((rects.get("docs").x + rects.get("docs").w / 2 - rects.get("check").x) / rects.get("check").w);
+            mode = "vv";
+            trace.dataset.chips = "docs";
+          } else {
+            hidden = true;
+          }
+        } else if (b.startsWith("faq,")) {
+          if (Number(b.split(",")[2]) > .5) hidden = true;
+          a = "pilot,b,0.5";
+          b = "faq,t,0.5";
+          mode = "zb";
+        }
+      }
+
+      trace.style.display = hidden ? "none" : "";
       const scale = Math.min(1, width / 1920);
       let start = a, to = b;
       // Straight connections between the middle-row elements on tablets.
-      if (tablet && (b.startsWith("pricing,") || b.startsWith("check,"))) {
+      if (tablet && (b.startsWith("pricing,") || b.startsWith("preorders,"))) {
         const partner = rects.get(b.split(",")[0]);
         const center = rects.get("pilot");
         const f = Number(a.split(",")[2]);
@@ -106,7 +147,6 @@
       }
       const pa = endpoint(start, rects, width, height);
       const pb = endpoint(to, rects, width, height);
-      let mode = trace.dataset.mode;
       let points = route(pa, pb, mode, Number(trace.dataset.bias), Math.max(.6, scale));
 
       const d = "M" + points.map(p => p.map(round).join(",")).join(" L");
@@ -241,9 +281,88 @@
     if (!document.hidden) schedule(1800);
   });
 
+  // Reveal the terminal text without removing any of it from the DOM.
+  const terminal = document.getElementById("terminal-body");
+  const terminalLines = [...terminal.querySelectorAll(".terminal-line")].map(line =>
+    [...line.children].map(el => ({el, text: el.textContent}))
+  );
+  const terminalLength = terminalLines.flat().reduce((n, part) => n + part.text.length, 0);
+  let typingTimer = null;
+  let typed = terminalLength;
+
+  function renderTerminal(count) {
+    typed = count;
+    let remaining = count;
+    terminalLines.forEach(parts => parts.forEach(part => {
+      const visible = Math.max(0, Math.min(part.text.length, remaining));
+      remaining -= part.text.length;
+      const shown = document.createTextNode(part.text.slice(0, visible));
+      const rest = document.createElement("span");
+      rest.className = "t-hidden";
+      rest.textContent = part.text.slice(visible);
+      part.el.replaceChildren(shown, rest);
+    }));
+  }
+
+  function startTerminal() {
+    clearTimeout(typingTimer);
+    if (reduced.matches) {
+      renderTerminal(terminalLength);
+      return;
+    }
+    renderTerminal(0);
+    function type() {
+      if (reduced.matches) {
+        renderTerminal(terminalLength);
+        return;
+      }
+      renderTerminal(Math.min(terminalLength, typed + 1));
+      if (typed < terminalLength) {
+        typingTimer = setTimeout(type, 45);
+      } else {
+        typingTimer = setTimeout(startTerminal, 6000);
+      }
+    }
+    typingTimer = setTimeout(type, 400);
+  }
+  startTerminal();
+  reduced.addEventListener("change", startTerminal);
+
   const form = document.getElementById("signup-form");
+  const formStatus = document.getElementById("form-status");
+  const nextField = form.elements.namedItem("_next");
+
+  function configureForm() {
+    if (FORM_ACTION) {
+      form.setAttribute("action", FORM_ACTION);
+      form.setAttribute("method", "post");
+      nextField.value = window.location.origin + window.location.pathname + "#thanks";
+    } else {
+      form.removeAttribute("action");
+    }
+  }
+  configureForm();
+
+  function showThanks() {
+    if (window.location.hash === "#thanks") {
+      formStatus.textContent = "Thanks — your sign-up was sent.";
+      document.getElementById("join").scrollIntoView({block: "start"});
+    }
+  }
+  showThanks();
+  window.addEventListener("hashchange", showThanks);
+
   form.addEventListener("submit", event => {
-    event.preventDefault();
-    document.getElementById("form-status").textContent = "Thanks — this is a mockup, nothing was sent.";
+    if (form.elements.namedItem("_honey").value) {
+      event.preventDefault();
+      return;
+    }
+    if (!FORM_ACTION) {
+      event.preventDefault();
+      formStatus.textContent = "Thanks — this is a mockup, nothing was sent.";
+      return;
+    }
+    configureForm();
+    // Allow the browser's normal POST to the form service.
   });
 })();
