@@ -523,7 +523,12 @@ td span { font-size: 14px; }
 .preorder-intro { margin: 0 0 36px; }
 .card.preorder-intro p { color: var(--text); }
 .card .pilot-terms { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-legal { margin-top: 16px; }
+.site-footer .footer-legal p { font-size: 11px; overflow-wrap: anywhere; }
+.site-footer .footer-legal p + p { margin-top: 6px; }
+.notify-note a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .footer-inner a, .privacy-page a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .footer-inner a { font: 12px/1.6 var(--mono); }
 .privacy-page { min-height: 100vh; padding: 64px 0; background: linear-gradient(160deg,#1f2a1a,#050705 75%); }
