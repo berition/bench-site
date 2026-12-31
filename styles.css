@@ -50,11 +50,11 @@ button { cursor: pointer; }
 }
 .header-inner {
   height: 100%; max-width: 1808px; margin: auto; padding: 0 56px;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 650; font-size: 19px; letter-spacing: -.02em; justify-self: start; white-space: nowrap; border-radius: 4px; }
 .brand svg { width: 27px; height: 27px; fill: none; stroke: var(--label); stroke-width: 1.4; }
-.header-nav { display: flex; gap: 36px; font-size: 15px; }
+.header-nav { display: flex; gap: 36px; font-size: 15px; justify-self: end; }
 .header-nav a { color: var(--muted); padding: 6px 0; border-radius: 3px; }
 .header-nav a:hover { color: var(--text); }
 
@@ -68,7 +68,6 @@ button { cursor: pointer; }
 .button-primary:hover { background: #eee6c9; border-color: #eee6c9; }
 .button-secondary { border-color: rgba(203, 189, 142, .55); color: var(--text); background: rgba(12, 18, 10, .5); }
 .button-secondary:hover { border-color: var(--cyan); background: #1b2618; }
-.header-cta { justify-self: end; min-height: 36px; padding: 7px 15px; font-size: 13px; border-radius: 8px; }
 
 .kicker {
   font-family: var(--mono); font-size: 12px; font-weight: 500;
@@ -189,8 +188,7 @@ h1 span { color: #cbbd8e; }
     display: flex; align-items: center; justify-content: space-between; gap: 2cqw;
   }
   .intro-side > p { font-size: max(14px, 1.146cqw); max-width: 30cqw; }
-  .hero-actions { margin-top: 0; gap: .625cqw; flex-wrap: nowrap; flex: none; position: relative; }
-  .hero-actions .button-primary { position: absolute; right: 0; bottom: calc(100% + .625cqw); white-space: nowrap; }
+  .hero-actions { margin-top: 0; gap: .625cqw; flex-wrap: nowrap; flex: none; }
   .hero-actions .button { min-height: max(42px, 2.6cqw); font-size: max(13px, .781cqw); padding: 10px max(14px, 1.1cqw); }
   .small-chip { padding: 1.1cqw; gap: .3cqw; border-radius: max(9px, .73cqw); }
   .small-chip .chip-label { font-size: max(15px, 1.2cqw); }
@@ -359,7 +357,6 @@ td span { font-size: 14px; }
 
 @media (min-width: 768px) and (max-width: 900px) {
   .header-nav { gap: 12px; font-size: 13px; }
-  .header-cta { font-size: 12px; padding-inline: 10px; }
   .brand svg { display: none; }
 }
 
@@ -371,8 +368,7 @@ td span { font-size: 14px; }
   }
   .brand { font-size: 17px; gap: 7px; }
   .brand svg { width: 22px; height: 22px; }
-  .header-cta { grid-column: 2; grid-row: 1; font-size: 12px; padding: 6px 10px; min-height: 34px; }
-  .header-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .header-nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: space-between; gap: 12px; font-size: 14px; }
   .header-nav a { padding: 8px 0; }
 
   .board { padding: 36px 20px 40px; display: flex; flex-direction: column; }
