@@ -698,3 +698,78 @@ td span { font-size: 14px; }
   #pricing-table tbody td strong { display: inline; }
   #pricing-table .pricing-rate { font-size: 13px; }
 }
+
+/* Decorative traces below the hero board */
+.lower-traces {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --trace-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='480'%3E%3Cg stroke='%23a08a4a' stroke-width='1.35'%3E%3Cpath d='M4 0V480M24 0V196L27 199V400L24 403V480M76 0V80L116 120V320L76 360V480M88 0V75L128 115V325L88 365V480M300 0V100L340 140V400L300 440V480M312 0V95L352 135V405L312 445V480M10 32V120L15 125V216M15 288V350L10 355V448M35 64V140L47 152V300M48 372V410L36 422V456M36 20H49V40M156 40V150L200 194H264M156 300V390H184V440M228 264V330L268 370V450M390 60H450L470 80V200M390 230V320L430 360H526M470 410H510L526 426M390 24V130L410 150V180' fill='none'/%3E%3Cg fill='%23142011'%3E%3Ccircle cx='10' cy='32' r='2'/%3E%3Ccircle cx='15' cy='216' r='2'/%3E%3Ccircle cx='15' cy='288' r='2'/%3E%3Ccircle cx='10' cy='448' r='2'/%3E%3Ccircle cx='35' cy='64' r='3'/%3E%3Ccircle cx='47' cy='300' r='3'/%3E%3Ccircle cx='48' cy='372' r='3'/%3E%3Ccircle cx='36' cy='456' r='3'/%3E%3Ccircle cx='36' cy='20' r='3'/%3E%3Ccircle cx='49' cy='40' r='3'/%3E%3Ccircle cx='156' cy='40' r='3'/%3E%3Ccircle cx='264' cy='194' r='3'/%3E%3Ccircle cx='156' cy='300' r='3'/%3E%3Ccircle cx='184' cy='440' r='3'/%3E%3Ccircle cx='228' cy='264' r='3'/%3E%3Ccircle cx='268' cy='450' r='3'/%3E%3Ccircle cx='390' cy='60' r='3'/%3E%3Ccircle cx='470' cy='200' r='3'/%3E%3Ccircle cx='390' cy='230' r='3'/%3E%3Ccircle cx='526' cy='360' r='3'/%3E%3Ccircle cx='470' cy='410' r='3'/%3E%3Ccircle cx='526' cy='426' r='3'/%3E%3Ccircle cx='390' cy='24' r='3'/%3E%3Ccircle cx='410' cy='180' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.lower-trace-side {
+  --trace-gutter: max(56px, calc((100% - 1440px) / 2));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--trace-gutter) - 2px);
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3px), transparent);
+}
+.lower-trace-side + .lower-trace-side {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.lower-trace-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  -webkit-mask: var(--trace-tile) left top / 540px 480px repeat-y;
+  mask: var(--trace-tile) left top / 540px 480px repeat-y;
+  opacity: .42;
+  pointer-events: none;
+}
+.lower-trace-glow {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  opacity: 0;
+  transform: translate3d(calc(var(--mx, 0px) - 200px), calc(var(--my, 0px) - 200px), 0);
+  -webkit-mask-image: radial-gradient(circle 200px, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  mask-image: radial-gradient(circle 200px, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  pointer-events: none;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .lower-trace-side { --trace-gutter: 32px; }
+}
+@media (max-width: 767px) {
+  .lower-trace-side { --trace-gutter: 20px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lower-trace-glow { display: block; }
+}
+@media (hover: none), (pointer: coarse) {
+  .lower-trace-glow { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lower-trace-glow { display: none !important; }
+}
+
+.lower-trace-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, var(--purple), var(--cyan));
+  -webkit-mask: var(--trace-tile) calc(200px - var(--mx, 0px)) calc(200px - var(--my, 0px)) / 540px 480px repeat-y;
+  mask: var(--trace-tile) calc(200px - var(--mx, 0px)) calc(200px - var(--my, 0px)) / 540px 480px repeat-y;
+  pointer-events: none;
+}
