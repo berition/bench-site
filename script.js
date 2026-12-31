@@ -450,49 +450,58 @@ const CONTACT_EMAIL = "dev@berition.com";
   const traces = lower && lower.querySelector(".lower-traces");
   if (!traces) return;
 
-  const sides = [...traces.querySelectorAll(".lower-trace-side")];
-  const glows = sides.map(side => side.querySelector(".lower-trace-glow"));
+  const glow = traces.querySelector(".lower-trace-glow");
   const fine = window.matchMedia("(pointer: fine)");
   const disabled = window.matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)");
   let enabled = false;
   let frame = 0;
   let x = 0;
   let y = 0;
-  let bounds = [];
+  let bounds = { left: 0, top: 0, right: 0, bottom: 0 };
+
+  function shieldText() {
+    const origin = lower.getBoundingClientRect();
+    lower.style.setProperty("--lower-h", origin.height + "px");
+    lower.style.setProperty("--lower-w", origin.width + "px");
+    lower.querySelectorAll(".kicker, h2, .section-note").forEach(el => {
+      if (el.closest(".card")) return;
+      el.classList.add("trace-shield");
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--shield-x", (r.left - origin.left - 10) + "px");
+      el.style.setProperty("--shield-y", (r.top - origin.top - 6) + "px");
+    });
+  }
 
   function measure() {
-    bounds = sides.map(side => {
-      const rect = side.getBoundingClientRect();
-      return {
-        left: rect.left + window.scrollX,
-        right: rect.right + window.scrollX,
-        top: rect.top + window.scrollY,
-        bottom: rect.bottom + window.scrollY
-      };
-    });
+    const rect = traces.getBoundingClientRect();
+    traces.style.setProperty("--tw", rect.width + "px");
+    bounds = {
+      left: rect.left + window.scrollX,
+      top: rect.top + window.scrollY,
+      right: rect.right + window.scrollX,
+      bottom: rect.bottom + window.scrollY
+    };
+    shieldText();
   }
 
   function hide() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    glows.forEach(glow => { glow.style.opacity = "0"; });
+    glow.style.opacity = "0";
   }
 
   function render() {
     frame = 0;
     if (!enabled) return;
-    glows.forEach((glow, i) => {
-      const rect = bounds[i];
-      const localX = i === 0 ? x - rect.left : rect.right - x;
-      const localY = y - rect.top;
-      const visible = localX > -200 && localX < rect.right - rect.left + 200 &&
-        localY > -200 && localY < rect.bottom - rect.top + 200;
-      if (visible) {
-        glow.style.setProperty("--mx", localX + "px");
-        glow.style.setProperty("--my", localY + "px");
-      }
-      glow.style.opacity = visible ? ".85" : "0";
-    });
+    const localX = x - bounds.left;
+    const localY = y - bounds.top;
+    const visible = localX > -200 && localX < bounds.right - bounds.left + 200 &&
+      localY > -200 && localY < bounds.bottom - bounds.top + 200;
+    if (visible) {
+      glow.style.setProperty("--mx", localX + "px");
+      glow.style.setProperty("--my", localY + "px");
+    }
+    glow.style.opacity = visible ? ".85" : "0";
   }
 
   window.addEventListener("pointermove", event => {
@@ -512,19 +521,20 @@ const CONTACT_EMAIL = "dev@berition.com";
   function sync() {
     enabled = fine.matches && !disabled.matches;
     hide();
-    if (enabled) measure();
+    measure();
   }
 
   fine.addEventListener("change", sync);
   disabled.addEventListener("change", sync);
   if ("ResizeObserver" in window) {
-    const observer = new ResizeObserver(() => { if (enabled) measure(); });
+    const observer = new ResizeObserver(() => measure());
     observer.observe(lower);
     observer.observe(document.body);
     const hero = document.querySelector(".hero");
     if (hero) observer.observe(hero);
   }
-  window.addEventListener("resize", () => { if (enabled) measure(); }, { passive: true });
-  window.addEventListener("load", () => { if (enabled) measure(); });
+  window.addEventListener("resize", () => measure(), { passive: true });
+  window.addEventListener("load", () => measure());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => measure());
   sync();
 })();
