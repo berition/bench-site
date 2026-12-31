@@ -20,4 +20,4 @@ The founding pilot sign-up form is completely disabled. To re-enable it later, r
 
 ## Launch notifications
 
-The email-only "Notify me" form in the Pricing section sends an address to FormSubmit, which delivers it by email so that visitor can be told when Bench opens. The pilot itself remains closed. The action URL is the `action` attribute of the `#notify-form` element in `index.html`; update `privacy.html` as well if the form provider changes. After submitting, visitors see a confirmation at `#notified`.
+The email-only "Notify me" form in the Pricing section sends an address to Web3Forms, which delivers it by email so that visitor can be told when Bench opens. The pilot itself remains closed. The action URL is the `action` attribute of the `#notify-form` element in `index.html`; update `privacy.html` as well if the form provider changes. After submitting, visitors see a confirmation at `#notified`.
