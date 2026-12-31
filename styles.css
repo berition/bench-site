@@ -66,8 +66,6 @@ button { cursor: pointer; }
 }
 .button-primary { background: #d8cda5; color: #12190e; border-color: #d8cda5; }
 .button-primary:hover { background: #eee6c9; border-color: #eee6c9; }
-.button-secondary { border-color: rgba(203, 189, 142, .55); color: var(--text); background: rgba(12, 18, 10, .5); }
-.button-secondary:hover { border-color: var(--cyan); background: #1b2618; }
 
 .kicker {
   font-family: var(--mono); font-size: 12px; font-weight: 500;
