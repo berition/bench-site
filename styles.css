@@ -707,11 +707,16 @@ td span { font-size: 14px; }
   border-top: 1px solid rgba(190,177,128,.2);
   color: var(--muted); font-size: 13px; line-height: 1.5;
 }
-#pricing-note-yearly { visibility: hidden; }
-#pricing .table-card.is-yearly #pricing-note-yearly { visibility: visible; }
+.billing-save {
+  margin-left: auto; color: var(--muted); font-size: 13px; line-height: 1.4;
+}
+.billing-save + .billing-toggle { margin-left: 0; }
 @media (max-width: 767px) {
   .billing-header { padding: 12px 0 8px; }
   .billing-label { font-size: 10px; letter-spacing: .04em; }
+  .billing-header { flex-wrap: wrap; row-gap: 6px; }
+  .billing-save { order: 3; flex-basis: 100%; margin-left: 0; font-size: 12px; }
+  .billing-save + .billing-toggle { margin-left: auto; }
   .billing-toggle > button { min-width: 68px; min-height: 36px; padding: 4px 10px; }
 }
 

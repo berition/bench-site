@@ -60,7 +60,9 @@ const CONTACT_EMAIL = "dev@berition.com";
     group.setAttribute("aria-labelledby", label.id);
     group.setAttribute("aria-controls", pricingTable.id);
 
-    const note = document.getElementById("pricing-note-yearly");
+    const save = document.createElement("span");
+    save.className = "billing-save";
+    save.textContent = "Yearly saves two months versus monthly.";
 
     const status = document.createElement("span");
     status.className = "sr-only";
@@ -118,13 +120,12 @@ const CONTACT_EMAIL = "dev@berition.com";
       pricingTable.querySelector("caption").textContent = yearly
         ? "Yearly pricing plans in US dollars"
         : "Pricing plans in US dollars";
-      note.setAttribute("aria-hidden", String(!yearly));
       status.textContent = yearly
         ? "Showing yearly plans."
         : "Showing monthly plans.";
     }
 
-    header.append(label, group);
+    header.append(label, save, group);
     pricingCard.prepend(header);
     pricingCard.append(status);
     pricingCard.classList.add("has-billing-toggle");
