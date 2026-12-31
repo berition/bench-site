@@ -606,8 +606,11 @@ td span { font-size: 14px; }
 .card.why > p + p { margin-top: 16px; max-width: 1050px; color: var(--muted); line-height: 1.6; }
 .planned-machines { margin-top: 30px; }
 .planned-machines h3 { font-size: 20px; font-weight: 550; margin-bottom: 14px; }
-.planned-machines ul { display: flex; flex-wrap: wrap; gap: 8px 0; color: var(--muted); }
-.planned-machines li + li::before { content: "·"; margin: 0 16px; color: var(--gold); }
+.planned-machines ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; color: var(--muted); }
+.planned-machines li { display: flex; flex-direction: column; gap: 8px; padding: 22px; }
+.planned-machines li strong { color: var(--text); font-size: 18px; font-weight: 550; }
+.planned-machines li span { font-size: 14px; line-height: 1.5; }
+.card.preorder-intro p + p { margin-top: 12px; }
 .chip-charge-note { margin-top: -12px; font-family: var(--mono); font-size: 13px; line-height: 1.35; color: var(--muted); }
 .button-status, .button-status:hover { background: #2b3825; color: var(--text); border-color: rgba(203,189,142,.55); cursor: default; }
 .signup-soon { align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 0; }
@@ -618,8 +621,7 @@ td span { font-size: 14px; }
 @media (max-width: 767px) {
   .card.why { padding: 22px; }
   .planned-machines { margin-top: 24px; }
-  .planned-machines ul { flex-direction: column; }
-  .planned-machines li + li::before { content: none; }
+  .planned-machines ul { grid-template-columns: 1fr; }
   .chip-charge-note { margin-top: -5px; }
   .signup-soon .button { width: 100%; }
 }
