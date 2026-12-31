@@ -701,6 +701,7 @@ td span { font-size: 14px; }
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.br-mobile { display: none; }
 #pricing .card .pricing-note {
   flex: none;
   margin: 0; padding: 12px 0 10px;
@@ -717,6 +718,8 @@ td span { font-size: 14px; }
   .billing-label { font-size: 10px; letter-spacing: .04em; }
   .billing-control { flex-direction: column-reverse; align-items: stretch; gap: 6px; }
   .billing-save { contain: inline-size; font-size: 12px; text-align: right; }
+  .br-mobile { display: inline; }
+  .note-gap { display: none; }
   .billing-toggle > button { min-width: 68px; min-height: 36px; padding: 4px 10px; }
 }
 
