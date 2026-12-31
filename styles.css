@@ -645,7 +645,7 @@ td span { font-size: 14px; }
 }
 #pricing-table .pricing-col-plan { width: 27%; }
 #pricing-table .pricing-col-time { width: 34%; }
-#pricing-table .pricing-col-price { width: 39%; }
+#pricing-table .pricing-col-price { width: 46%; }
 #pricing-table th, #pricing-table td {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -667,6 +667,7 @@ td span { font-size: 14px; }
 #pricing-table tbody td:nth-child(2) { color: var(--cyan); }
 #pricing-table tbody td:nth-child(3),
 #pricing-table tbody td strong { color: var(--gold-bright); }
+#pricing-table .pricing-equiv { color: var(--muted); font-weight: 400; }
 #pricing-table .pricing-rate {
   display: block;
   margin-top: 4px;
@@ -697,6 +698,7 @@ td span { font-size: 14px; }
   #pricing-table tbody td:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; padding-left: 8px; }
   #pricing-table tbody td strong { display: inline; }
   #pricing-table .pricing-rate { font-size: 13px; }
+  #pricing-table .pricing-equiv { display: block; font-size: 13px; }
 }
 
 /* Decorative traces below the hero board */
