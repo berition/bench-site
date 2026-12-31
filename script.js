@@ -33,8 +33,8 @@ const CONTACT_EMAIL = "dev@berition.com";
       Solo: { time: "96 hours", price: "$640", rate: "~$6.67/h · ~11.1¢/min" },
       Team: { time: "384 hours", price: "$1,280", rate: "~$3.33/h · ~5.6¢/min" },
       Startup: { time: "1,536 hours", price: "$2,560", rate: "~$1.67/h · ~2.8¢/min" },
-      Scale: { time: "6,144 hours", price: "$5,120", rate: "~83¢/h · ~1.4¢/min" },
-      Fleet: { time: "24,576 hours", price: "$10,240", rate: "~42¢/h · ~0.7¢/min" }
+      Company: { time: "6,144 hours", price: "$5,120", rate: "~83¢/h · ~1.4¢/min" },
+      Lab: { time: "24,576 hours", price: "$10,240", rate: "~42¢/h · ~0.7¢/min" }
     };
     const plans = [...pricingBody.rows]
       .filter(row => yearlyPlans[row.cells[0].textContent.trim()])
