@@ -189,7 +189,8 @@ h1 span { color: #cbbd8e; }
     display: flex; align-items: center; justify-content: space-between; gap: 2cqw;
   }
   .intro-side > p { font-size: max(14px, 1.146cqw); max-width: 30cqw; }
-  .hero-actions { margin-top: 0; gap: .625cqw; flex-wrap: nowrap; flex: none; }
+  .hero-actions { margin-top: 0; gap: .625cqw; flex-wrap: nowrap; flex: none; position: relative; }
+  .hero-actions .button-primary { position: absolute; right: 0; bottom: calc(100% + .625cqw); white-space: nowrap; }
   .hero-actions .button { min-height: max(42px, 2.6cqw); font-size: max(13px, .781cqw); padding: 10px max(14px, 1.1cqw); }
   .small-chip { padding: 1.1cqw; gap: .3cqw; border-radius: max(9px, .73cqw); }
   .small-chip .chip-label { font-size: max(15px, 1.2cqw); }
