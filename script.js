@@ -473,58 +473,182 @@ const CONTACT_EMAIL = "dev@berition.com";
   }
 
   const hero = document.querySelector(".hero");
-  const main = hero && hero.parentElement;
-  // Columns in the 3840px trace tile that run straight down from its top edge.
-  const columns = [20, 120, 340, 556, 580, 796, 820, 1040, 1256, 1280, 1476, 1500, 1696, 1720,
-    1856, 1880, 1960, 1984, 2120, 2144, 2340, 2364, 2560, 2584, 2800, 3020, 3044, 3260, 3284,
-    3500, 3720, 3820];
-  const drops = [];
+  const board = hero && hero.querySelector(".board");
+  const panel = board && board.querySelector(".board-panel");
+  const wide = window.matchMedia("(min-width: 1200px)");
+  const narrow = window.matchMedia("(max-width: 767px)");
+  const NS = "http://www.w3.org/2000/svg";
+  let segments = null;
 
-  function lead() {
-    if (!hero || !main) return 0;
-    const heroBottom = hero.getBoundingClientRect().bottom;
-    const chips = Array.from(hero.querySelectorAll(".board-chip"));
-    const parts = chips.concat(Array.from(hero.querySelectorAll("figure")));
-    let lowest = -Infinity;
-    parts.forEach(el => { lowest = Math.max(lowest, el.getBoundingClientRect().bottom); });
-    const gap = Math.max(0, Math.min(240, Math.round(heroBottom - lowest)));
-    main.style.setProperty("--trace-lead", gap + "px");
-    return chips.filter(el => el.getBoundingClientRect().bottom >= lowest - 4);
+  // Read the trace tile's line segments from the CSS so openings land on real traces.
+  function tileSegments() {
+    if (segments) return segments;
+    segments = [];
+    const raw = getComputedStyle(traces).getPropertyValue("--trace-tile");
+    const d = /d='([^']+)'/.exec(decodeURIComponent(raw));
+    if (!d) return segments;
+    let x = 0, y = 0;
+    d[1].replace(/([MLHV])([^MLHV]+)/g, (m, cmd, args) => {
+      const n = args.trim().split(/[\s,]+/).map(Number);
+      let nx = x, ny = y;
+      if (cmd === "M" || cmd === "L") { nx = n[0]; ny = n[1]; }
+      if (cmd === "H") nx = n[0];
+      if (cmd === "V") ny = n[0];
+      if (cmd !== "M") segments.push([x, y, nx, ny]);
+      x = nx; y = ny;
+      return m;
+    });
+    return segments;
   }
 
-  function placeDrops(bottomChips, rect) {
-    const offset = rect.width / 2 - 1920;
-    let used = 0;
-    (bottomChips || []).forEach(chip => {
-      const r = chip.getBoundingClientRect();
-      const mid = (r.left + r.right) / 2 - rect.left;
-      let best = null;
-      columns.forEach(col => {
-        const x = col + offset;
-        if (x < r.left - rect.left + 24 || x > r.right - rect.left - 24) return;
-        if (best === null || Math.abs(x - mid) < Math.abs(best - mid)) best = x;
+  // Where tile traces cross a straight edge, in page-layer coordinates.
+  function crossings(rect, horizontal, at, from, to) {
+    const left = (rect.width - 3840) / 2;
+    const hits = [];
+    const first = Math.floor(Math.min(at, from) / 480) - 1;
+    const last = Math.floor(Math.max(at, to) / 480) + 1;
+    for (let t = first; t <= last; t++) {
+      tileSegments().forEach(([x1, y1, x2, y2]) => {
+        const ax = x1 + left, bx = x2 + left, ay = y1 + t * 480, by = y2 + t * 480;
+        if (horizontal) {
+          if (ay === by || at < Math.min(ay, by) || at > Math.max(ay, by)) return;
+          const x = ax + (bx - ax) * (at - ay) / (by - ay);
+          if (x > from && x < to) hits.push(x);
+        } else {
+          if (ax === bx || at < Math.min(ax, bx) || at > Math.max(ax, bx)) return;
+          const y = ay + (by - ay) * (at - ax) / (bx - ax);
+          if (y > from && y < to) hits.push(y);
+        }
       });
-      if (best === null || used >= 3) return;
-      let drop = drops[used];
-      if (!drop) {
-        drop = document.createElement("span");
-        drop.className = "trace-drop";
-        traces.appendChild(drop);
-        drops.push(drop);
-      }
-      const top = r.bottom - rect.top;
-      drop.style.transform = "translate(" + (best - .675) + "px, " + top + "px)";
-      drop.style.height = Math.max(0, 160 - top) + "px";
-      drop.hidden = top >= 160;
-      used += 1;
+    }
+    return hits.sort((p, q) => p - q);
+  }
+
+  // Merge traces that sit close together into one opening.
+  function openings(hits) {
+    const out = [];
+    hits.forEach(v => {
+      const last = out[out.length - 1];
+      if (last && v - last[1] < 34) last[1] = v;
+      else out.push([v, v]);
     });
-    drops.slice(used).forEach(drop => { drop.hidden = true; });
+    return out.map(([a, b]) => [a - 7, b + 7]);
+  }
+
+  function edge(parts, gaps, start, end, point) {
+    let cursor = start;
+    gaps.forEach(([a, b]) => {
+      if (a > cursor) parts.push("M" + point(cursor) + "L" + point(a));
+      cursor = Math.max(cursor, b);
+    });
+    if (end > cursor) parts.push("M" + point(cursor) + "L" + point(end));
+  }
+
+  function shieldHero() {
+    if (!hero) return;
+    const h = hero.getBoundingClientRect();
+    const edge = panel ? panel.getBoundingClientRect().top : Infinity;
+    hero.querySelectorAll(".intro .kicker, .intro h1, .intro-side > p").forEach(el => {
+      el.classList.add("hero-shield");
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--hw", h.width + "px");
+      el.style.setProperty("--hh", h.height + "px");
+      el.style.setProperty("--sx", (r.left - h.left - 10) + "px");
+      el.style.setProperty("--sy", (r.top - h.top - 6) + "px");
+      // Stop the shield short of the panel border.
+      el.style.setProperty("--sb", -Math.min(6, Math.floor(edge - r.bottom - 3)) + "px");
+    });
+  }
+
+  function placePanel(rect) {
+    if (!panel) return;
+    const b = board.getBoundingClientRect();
+    let box;
+    if (wide.matches) {
+      box = { left: b.width * .02917, top: b.height * .31, right: b.width * .97083, bottom: b.height * .98039 };
+    } else {
+      const parts = Array.from(board.querySelectorAll(".board-chip, figure")).map(el => el.getBoundingClientRect());
+      if (!parts.length) return;
+      const pad = 16;
+      box = {
+        left: narrow.matches ? 0 : Math.min(...parts.map(r => r.left)) - b.left - pad,
+        top: Math.min(...parts.map(r => r.top)) - b.top - pad,
+        right: narrow.matches ? b.width : Math.max(...parts.map(r => r.right)) - b.left + pad,
+        bottom: Math.max(...parts.map(r => r.bottom)) - b.top + pad
+      };
+    }
+    const w = box.right - box.left, h = box.bottom - box.top;
+    Object.assign(panel.style, { left: box.left + "px", top: box.top + "px", width: w + "px", height: h + "px" });
+    panel.style.setProperty("--bw", b.width + "px");
+    panel.style.setProperty("--bh", b.height + "px");
+    panel.style.setProperty("--px", box.left + "px");
+    panel.style.setProperty("--py", box.top + "px");
+
+    // Panel edges in page-layer coordinates.
+    const ox = b.left - rect.left + box.left, oy = b.top - rect.top + box.top;
+    const r = narrow.matches ? 0 : 16;
+    const sides = !narrow.matches;
+    // Only open the border where a trace goes in on one side and comes out at the same spot
+    // on the opposite side, so each opening reads as one trace passing underneath.
+    const matched = (a, b) => a.filter(v => b.some(u => Math.abs(u - v) < 1.5));
+    const th = crossings(rect, true, oy, ox + r + 8, ox + w - r - 8);
+    const bh = crossings(rect, true, oy + h, ox + r + 8, ox + w - r - 8);
+    const lh = sides ? crossings(rect, false, ox, oy + r + 8, oy + h - r - 8) : [];
+    const rh = sides ? crossings(rect, false, ox + w, oy + r + 8, oy + h - r - 8) : [];
+    const across = matched(th, bh);
+    const level = matched(lh, rh);
+    // Keep it to a few openings: the one nearest the middle and one toward each side.
+    const pick = (list, span) => {
+      const chosen = [];
+      [.5, .18, .82].forEach(t => {
+        let best = null;
+        list.forEach(o => {
+          const d = Math.abs((o[0] + o[1]) / 2 - span * t);
+          if (!chosen.includes(o) && (best === null || d < best[0])) best = [d, o];
+        });
+        if (best && best[0] < span * .14) chosen.push(best[1]);
+      });
+      return chosen.sort((p, q) => p[0] - q[0]);
+    };
+    const top = pick(openings(across).map(([a, c]) => [a - ox, c - ox]), w);
+    const bottom = top;
+    const left = pick(openings(level).map(([a, c]) => [a - oy, c - oy]), h).slice(0, 1);
+    const right = left;
+    panel.dataset.openings = top.length + bottom.length + left.length + right.length;
+
+    const f = v => Math.round(v * 100) / 100;
+    const parts = [];
+    edge(parts, top, r, w - r, x => f(x) + " 0");
+    edge(parts, bottom, r, w - r, x => f(x) + " " + f(h));
+    if (sides) {
+      edge(parts, left, r, h - r, y => "0 " + f(y));
+      edge(parts, right, r, h - r, y => f(w) + " " + f(y));
+      parts.push("M" + f(w - r) + " 0A" + r + " " + r + " 0 0 1 " + f(w) + " " + r);
+      parts.push("M" + f(w) + " " + f(h - r) + "A" + r + " " + r + " 0 0 1 " + f(w - r) + " " + f(h));
+      parts.push("M" + r + " " + f(h) + "A" + r + " " + r + " 0 0 1 0 " + f(h - r));
+      parts.push("M0 " + r + "A" + r + " " + r + " 0 0 1 " + r + " 0");
+    }
+    const svg = panel.querySelector("svg");
+    svg.querySelector("path").setAttribute("d", parts.join(""));
+    const caps = svg.querySelector("g");
+    caps.replaceChildren();
+    const cap = (x, y) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", f(x)); c.setAttribute("cy", f(y)); c.setAttribute("r", "2.5");
+      caps.appendChild(c);
+    };
+    top.forEach(([a, c]) => { cap(a, 0); cap(c, 0); });
+    bottom.forEach(([a, c]) => { cap(a, h); cap(c, h); });
+    left.forEach(([a, c]) => { cap(0, a); cap(0, c); });
+    right.forEach(([a, c]) => { cap(w, a); cap(w, c); });
   }
 
   function measure() {
-    const bottomChips = lead();
+    // Start the page trace layer at the very top of the page.
+    lower.style.setProperty("--trace-lead", (lower.getBoundingClientRect().top + window.scrollY) + "px");
     const rect = traces.getBoundingClientRect();
-    placeDrops(bottomChips, rect);
+    placePanel(rect);
+    shieldHero();
     traces.style.setProperty("--tw", rect.width + "px");
     bounds = {
       left: rect.left + window.scrollX,
@@ -576,6 +700,8 @@ const CONTACT_EMAIL = "dev@berition.com";
   }
 
   fine.addEventListener("change", sync);
+  wide.addEventListener("change", measure);
+  narrow.addEventListener("change", measure);
   disabled.addEventListener("change", sync);
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(() => measure());
