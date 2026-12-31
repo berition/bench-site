@@ -295,18 +295,17 @@
             </article>
           </div>
           <div class="card notify-card" id="notified">
-            <form class="notify-form" id="notify-form" action="https://formsubmit.co/dev@berition.com" method="POST">
+            <form class="notify-form" id="notify-form" action="https://api.web3forms.com/submit" method="POST">
               <label for="notify-email">Email</label>
               <div class="notify-controls">
                 <input id="notify-email" name="email" type="email" autocomplete="email" required aria-describedby="notify-note">
                 <button class="button button-primary" type="submit">Notify me</button>
               </div>
               <p class="notify-note" id="notify-note">One email when Bench opens. Nothing to pay. See our <a href="privacy.html">Privacy notice</a>.</p>
-              <input type="hidden" name="_subject" value="Bench notify-me">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_captcha" value="true">
-              <input type="hidden" name="_next" value="https://bench.berition.com/#notified">
-              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="access_key" value="e022a289-3e51-4f2d-89f4-e72eb684af49">
+              <input type="hidden" name="subject" value="Bench notify-me">
+              <input type="hidden" name="redirect" value="https://bench.berition.com/#notified">
+              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             </form>
             <p class="notify-status" id="notify-status" role="status" aria-live="polite"></p>
           </div>
