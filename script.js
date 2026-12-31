@@ -125,7 +125,10 @@ const CONTACT_EMAIL = "dev@berition.com";
         : "Showing monthly plans.";
     }
 
-    header.append(label, save, group);
+    const control = document.createElement("div");
+    control.className = "billing-control";
+    control.append(save, group);
+    header.append(label, control);
     pricingCard.prepend(header);
     pricingCard.append(status);
     pricingCard.classList.add("has-billing-toggle");

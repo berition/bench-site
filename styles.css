@@ -707,16 +707,16 @@ td span { font-size: 14px; }
   border-top: 1px solid rgba(190,177,128,.2);
   color: var(--muted); font-size: 13px; line-height: 1.5;
 }
-.billing-save {
-  margin-left: auto; color: var(--muted); font-size: 13px; line-height: 1.4;
+.billing-control {
+  display: flex; align-items: center; gap: 12px; margin-left: auto;
 }
-.billing-save + .billing-toggle { margin-left: 0; }
+.billing-control .billing-toggle { margin-left: 0; }
+.billing-save { color: var(--muted); font-size: 13px; line-height: 1.4; }
 @media (max-width: 767px) {
   .billing-header { padding: 12px 0 8px; }
   .billing-label { font-size: 10px; letter-spacing: .04em; }
-  .billing-header { flex-wrap: wrap; row-gap: 6px; }
-  .billing-save { order: 3; flex-basis: 100%; margin-left: 0; font-size: 12px; }
-  .billing-save + .billing-toggle { margin-left: auto; }
+  .billing-control { flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+  .billing-save { contain: inline-size; font-size: 12px; text-align: right; }
   .billing-toggle > button { min-width: 68px; min-height: 36px; padding: 4px 10px; }
 }
 
