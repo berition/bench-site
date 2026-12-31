@@ -144,7 +144,6 @@ h1 { font-size: clamp(56px, 5.65vw, 150px); line-height: .98; letter-spacing: -.
 h1 span { color: #cbbd8e; }
 .intro-side { right: 5.8333%; top: 13.7%; width: 35%; }
 .intro-side > p { font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 540px; }
-.hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
 
 .checklist { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--w); height: var(--h); margin: 0; }
 .screen {
@@ -188,8 +187,6 @@ h1 span { color: #cbbd8e; }
     display: flex; align-items: center; justify-content: space-between; gap: 2cqw;
   }
   .intro-side > p { font-size: max(14px, 1.146cqw); max-width: 30cqw; }
-  .hero-actions { margin-top: 0; gap: .625cqw; flex-wrap: nowrap; flex: none; }
-  .hero-actions .button { min-height: max(42px, 2.6cqw); font-size: max(13px, .781cqw); padding: 10px max(14px, 1.1cqw); }
   .small-chip { padding: 1.1cqw; gap: .3cqw; border-radius: max(9px, .73cqw); }
   .small-chip .chip-label { font-size: max(15px, 1.2cqw); }
   .small-chip .chip-index, .chip-arrow { font-size: max(11px, .65cqw); }
@@ -378,7 +375,6 @@ td span { font-size: 14px; }
   .intro .kicker { font-size: 10px; letter-spacing: .08em; }
   .intro-side { position: static; order: -1; width: auto; margin-top: 20px; margin-bottom: 32px; }
   .intro-side > p { font-size: 17px; }
-  .hero-actions { margin-top: 22px; display: grid; grid-template-columns: 1fr; }
   .board-chips { display: flex; flex-direction: column; }
   .board-chip { position: relative; inset: auto; width: 100%; height: auto; box-shadow: none; border-radius: 12px; }
   .main-chip { padding: 24px 20px; gap: 10px; border-radius: 16px; }
