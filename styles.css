@@ -76,9 +76,22 @@ button { cursor: pointer; }
   container-type: inline-size;
   margin-top: var(--header);
   position: relative;
+  z-index: 1;
+}
+/* The hero glow fades out above the bottom chips so the page reads as one surface. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(5, 7, 5, .62) 100%),
     radial-gradient(ellipse at 50% 35%, #233020 0%, #1b2618 36%, #0d130c 74%, #050705 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--trace-lead, 48px) - 160px),
+    transparent calc(100% - var(--trace-lead, 48px)));
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--trace-lead, 48px) - 160px),
+    transparent calc(100% - var(--trace-lead, 48px)));
 }
 .board { position: relative; width: 100%; overflow: clip; }
 .board-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
@@ -705,14 +718,22 @@ td span { font-size: 14px; }
 .lower { isolation: isolate; }
 .lower-traces {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--trace-lead, 48px)) 0 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   --trace-w: 3840px;
   --trace-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3840' height='480'%3E%3Cg stroke='%23a08a4a' stroke-width='1.35' fill='none'%3E%3Cpath d='M1880 0V150L1856 174V330L1880 354V480M1960 0V150L1984 174V330L1960 354V480M1856 0V120L1832 144V300L1856 324V480M1984 0V120L2008 144V300L1984 324V480M1720 0V90L1680 130V340L1720 380V480M2120 0V90L2160 130V340L2120 380V480M1696 0V84L1656 124V346L1696 386V480M2144 0V84L2184 124V346L2144 386V480M1500 0V200L1476 224V480M2340 0V200L2364 224V480M1476 0V170L1452 194V480M2364 0V170L2388 194V480M1280 0V60L1240 100V380L1280 420V480M2560 0V60L2600 100V380L2560 420V480M1256 0V54L1216 94V386L1256 426V480M2584 0V54L2624 94V386L2584 426V480M1040 0V250L1016 274V480M2800 0V250L2824 274V480M820 0V110L780 150V330L820 370V480M3020 0V110L3060 150V330L3020 370V480M796 0V104L756 144V336L796 376V480M3044 0V104L3084 144V336L3044 376V480M580 0V480M3260 0V480M556 0V220L532 244V480M3284 0V220L3308 244V480M340 0V80L300 120V360L340 400V480M3500 0V80L3540 120V360L3500 400V480M120 0V300L96 324V480M3720 0V300L3744 324V480M20 0V480M3820 0V480M1820 40V120L1780 160H1740M2020 40V120L2060 160H2100M1820 300V400L1790 430H1750M2020 300V400L2050 430H2090M1640 60H1580L1556 84V180M2200 60H2260L2284 84V180M1630 250V340L1590 380H1530M2210 250V340L2250 380H2310M1420 40V140L1380 180H1320M2420 40V140L2460 180H2520M1400 300H1340L1320 320V420M2440 300H2500L2520 320V420M1190 50H1130L1100 80V170M2650 50H2710L2740 80V170M1180 280V360L1140 400H1080M2660 280V360L2700 400H2760M980 70H920L890 100V210M2860 70H2920L2950 100V210M960 260V350L920 390H860M2880 260V350L2920 390H2980M720 40H660L630 70V160M3120 40H3180L3210 70V160M730 280V370L690 410H630M3110 280V370L3150 410H3210M500 60H440L410 90V200M3340 60H3400L3430 90V200M480 300H420L396 324V420M3360 300H3420L3444 324V420M260 50H200L170 80V180M3580 50H3640L3670 80V180M250 290V380L210 420H160M3590 290V380L3630 420H3680M70 120H40L20 140V220M3770 120H3800L3820 140V220'/%3E%3Cg fill='%23142011' stroke='%23a08a4a'%3E%3Ccircle cx='1820' cy='40' r='3'/%3E%3Ccircle cx='2020' cy='40' r='3'/%3E%3Ccircle cx='1740' cy='160' r='3'/%3E%3Ccircle cx='2100' cy='160' r='3'/%3E%3Ccircle cx='1820' cy='300' r='3'/%3E%3Ccircle cx='2020' cy='300' r='3'/%3E%3Ccircle cx='1750' cy='430' r='3'/%3E%3Ccircle cx='2090' cy='430' r='3'/%3E%3Ccircle cx='1640' cy='60' r='3'/%3E%3Ccircle cx='2200' cy='60' r='3'/%3E%3Ccircle cx='1556' cy='180' r='3'/%3E%3Ccircle cx='2284' cy='180' r='3'/%3E%3Ccircle cx='1630' cy='250' r='3'/%3E%3Ccircle cx='2210' cy='250' r='3'/%3E%3Ccircle cx='1530' cy='380' r='3'/%3E%3Ccircle cx='2310' cy='380' r='3'/%3E%3Ccircle cx='1420' cy='40' r='3'/%3E%3Ccircle cx='2420' cy='40' r='3'/%3E%3Ccircle cx='1320' cy='180' r='3'/%3E%3Ccircle cx='2520' cy='180' r='3'/%3E%3Ccircle cx='1400' cy='300' r='3'/%3E%3Ccircle cx='2440' cy='300' r='3'/%3E%3Ccircle cx='1320' cy='420' r='3'/%3E%3Ccircle cx='2520' cy='420' r='3'/%3E%3Ccircle cx='1190' cy='50' r='3'/%3E%3Ccircle cx='2650' cy='50' r='3'/%3E%3Ccircle cx='1100' cy='170' r='3'/%3E%3Ccircle cx='2740' cy='170' r='3'/%3E%3Ccircle cx='1180' cy='280' r='3'/%3E%3Ccircle cx='2660' cy='280' r='3'/%3E%3Ccircle cx='1080' cy='400' r='3'/%3E%3Ccircle cx='2760' cy='400' r='3'/%3E%3Ccircle cx='980' cy='70' r='3'/%3E%3Ccircle cx='2860' cy='70' r='3'/%3E%3Ccircle cx='890' cy='210' r='3'/%3E%3Ccircle cx='2950' cy='210' r='3'/%3E%3Ccircle cx='960' cy='260' r='3'/%3E%3Ccircle cx='2880' cy='260' r='3'/%3E%3Ccircle cx='860' cy='390' r='3'/%3E%3Ccircle cx='2980' cy='390' r='3'/%3E%3Ccircle cx='720' cy='40' r='3'/%3E%3Ccircle cx='3120' cy='40' r='3'/%3E%3Ccircle cx='630' cy='160' r='3'/%3E%3Ccircle cx='3210' cy='160' r='3'/%3E%3Ccircle cx='730' cy='280' r='3'/%3E%3Ccircle cx='3110' cy='280' r='3'/%3E%3Ccircle cx='630' cy='410' r='3'/%3E%3Ccircle cx='3210' cy='410' r='3'/%3E%3Ccircle cx='500' cy='60' r='3'/%3E%3Ccircle cx='3340' cy='60' r='3'/%3E%3Ccircle cx='410' cy='200' r='3'/%3E%3Ccircle cx='3430' cy='200' r='3'/%3E%3Ccircle cx='480' cy='300' r='3'/%3E%3Ccircle cx='3360' cy='300' r='3'/%3E%3Ccircle cx='396' cy='420' r='3'/%3E%3Ccircle cx='3444' cy='420' r='3'/%3E%3Ccircle cx='260' cy='50' r='3'/%3E%3Ccircle cx='3580' cy='50' r='3'/%3E%3Ccircle cx='170' cy='180' r='3'/%3E%3Ccircle cx='3670' cy='180' r='3'/%3E%3Ccircle cx='250' cy='290' r='3'/%3E%3Ccircle cx='3590' cy='290' r='3'/%3E%3Ccircle cx='160' cy='420' r='3'/%3E%3Ccircle cx='3680' cy='420' r='3'/%3E%3Ccircle cx='70' cy='120' r='3'/%3E%3Ccircle cx='3770' cy='120' r='3'/%3E%3Ccircle cx='20' cy='220' r='3'/%3E%3Ccircle cx='3820' cy='220' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
-.lower-traces::before {
+/* The trace field starts behind the bottom of the hero and fades in over 160px. */
+.lower-trace-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 160px);
+}
+.lower-trace-field::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -752,6 +773,31 @@ td span { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lower-trace-glow { display: none !important; }
+}
+
+/* Straight traces from the bottom chips into the field. */
+.trace-drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.35px;
+  height: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 72%, transparent),
+    color-mix(in srgb, var(--gold) 42%, transparent));
+  pointer-events: none;
+}
+.trace-drop::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1.35px solid var(--gold);
+  border-radius: 50%;
+  background: #142011;
+  transform: translateX(-50%);
+  box-sizing: border-box;
 }
 
 /* Keep background traces from running through open headings and notes. */

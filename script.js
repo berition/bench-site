@@ -472,8 +472,59 @@ const CONTACT_EMAIL = "dev@berition.com";
     });
   }
 
+  const hero = document.querySelector(".hero");
+  const main = hero && hero.parentElement;
+  // Columns in the 3840px trace tile that run straight down from its top edge.
+  const columns = [20, 120, 340, 556, 580, 796, 820, 1040, 1256, 1280, 1476, 1500, 1696, 1720,
+    1856, 1880, 1960, 1984, 2120, 2144, 2340, 2364, 2560, 2584, 2800, 3020, 3044, 3260, 3284,
+    3500, 3720, 3820];
+  const drops = [];
+
+  function lead() {
+    if (!hero || !main) return 0;
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const chips = Array.from(hero.querySelectorAll(".board-chip"));
+    const parts = chips.concat(Array.from(hero.querySelectorAll("figure")));
+    let lowest = -Infinity;
+    parts.forEach(el => { lowest = Math.max(lowest, el.getBoundingClientRect().bottom); });
+    const gap = Math.max(0, Math.min(240, Math.round(heroBottom - lowest)));
+    main.style.setProperty("--trace-lead", gap + "px");
+    return chips.filter(el => el.getBoundingClientRect().bottom >= lowest - 4);
+  }
+
+  function placeDrops(bottomChips, rect) {
+    const offset = rect.width / 2 - 1920;
+    let used = 0;
+    (bottomChips || []).forEach(chip => {
+      const r = chip.getBoundingClientRect();
+      const mid = (r.left + r.right) / 2 - rect.left;
+      let best = null;
+      columns.forEach(col => {
+        const x = col + offset;
+        if (x < r.left - rect.left + 24 || x > r.right - rect.left - 24) return;
+        if (best === null || Math.abs(x - mid) < Math.abs(best - mid)) best = x;
+      });
+      if (best === null || used >= 3) return;
+      let drop = drops[used];
+      if (!drop) {
+        drop = document.createElement("span");
+        drop.className = "trace-drop";
+        traces.appendChild(drop);
+        drops.push(drop);
+      }
+      const top = r.bottom - rect.top;
+      drop.style.transform = "translate(" + (best - .675) + "px, " + top + "px)";
+      drop.style.height = Math.max(0, 160 - top) + "px";
+      drop.hidden = top >= 160;
+      used += 1;
+    });
+    drops.slice(used).forEach(drop => { drop.hidden = true; });
+  }
+
   function measure() {
+    const bottomChips = lead();
     const rect = traces.getBoundingClientRect();
+    placeDrops(bottomChips, rect);
     traces.style.setProperty("--tw", rect.width + "px");
     bounds = {
       left: rect.left + window.scrollX,
@@ -530,7 +581,6 @@ const CONTACT_EMAIL = "dev@berition.com";
     const observer = new ResizeObserver(() => measure());
     observer.observe(lower);
     observer.observe(document.body);
-    const hero = document.querySelector(".hero");
     if (hero) observer.observe(hero);
   }
   window.addEventListener("resize", () => measure(), { passive: true });
